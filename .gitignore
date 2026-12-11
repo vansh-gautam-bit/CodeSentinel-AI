@@ -8,3 +8,19 @@ __pycache__/
 venv/
 .env.*
 !.env.example
+
+# Build artifacts
+build/
+dist/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
