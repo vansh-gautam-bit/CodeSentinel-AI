@@ -3,6 +3,7 @@ from pathlib import Path
 from app.analysis.ast_analyzer import analyze_file
 from app.analysis.dependency_analyzer import analyze_dependencies
 from app.analysis.intent_analyzer import analyze_intent
+from app.analysis.test_analyzer import analyze_test_source
 from app.ingestion.repository_scanner import scan_repository
 
 
@@ -28,6 +29,14 @@ def analyze_repository(repo_path: str) -> dict:
             analysis = analyze_file(str(file_path))
 
             source = file_path.read_text(encoding="utf-8")
+
+            if file_path.name.startswith("test_"):
+                test_analysis = analyze_test_source(
+                    source,
+                    filename=file_info["path"],
+                )
+                analysis["test_analysis"] = test_analysis
+
             dependencies = analyze_dependencies(source)
 
             analysis["dependencies"] = dependencies["dependencies"]
