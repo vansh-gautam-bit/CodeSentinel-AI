@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from app.analysis.ast_analyzer import analyze_file
+from app.analysis.dependency_analyzer import analyze_dependencies
 from app.ingestion.repository_scanner import scan_repository
 
 
@@ -24,6 +25,11 @@ def analyze_repository(repo_path: str) -> dict:
 
         try:
             analysis = analyze_file(str(file_path))
+
+            source = file_path.read_text(encoding="utf-8")
+            dependencies = analyze_dependencies(source)
+
+            analysis["dependencies"] = dependencies["dependencies"]
 
             analyzed_files.append({
                 "path": file_info["path"],
