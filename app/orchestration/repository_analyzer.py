@@ -2,6 +2,7 @@ from pathlib import Path
 
 from app.analysis.ast_analyzer import analyze_file
 from app.analysis.dependency_analyzer import analyze_dependencies
+from app.analysis.intent_analyzer import analyze_intent
 from app.ingestion.repository_scanner import scan_repository
 
 
@@ -30,6 +31,13 @@ def analyze_repository(repo_path: str) -> dict:
             dependencies = analyze_dependencies(source)
 
             analysis["dependencies"] = dependencies["dependencies"]
+
+            intent = analyze_intent(
+                source,
+                filename=file_info["path"],
+            )
+
+            analysis["intent"] = intent["functions"]
 
             analyzed_files.append({
                 "path": file_info["path"],
