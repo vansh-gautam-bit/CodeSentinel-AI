@@ -1,3 +1,4 @@
+
 import hashlib
 import json
 import shutil
@@ -9,6 +10,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Add project root before importing project modules.
+sys.path.insert(0, str(ROOT))
+
+from app.validation.oracle_validator import validate_oracle_record  # noqa: E402
+
 CASE_DIR = ROOT / "benchmarks" / "cases" / "001_budget_boundary"
 RESULT_DIR = ROOT / "benchmarks" / "results"
 
@@ -16,8 +22,10 @@ TEST_FILE = CASE_DIR / "test_same_artifact.py"
 BUGGY_FILE = CASE_DIR / "buggy.py"
 FIXED_FILE = CASE_DIR / "fixed.py"
 
+
 def sha256_file(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
 
 def classify_result(return_code, output):
     if return_code == 0:
@@ -35,7 +43,8 @@ def classify_result(return_code, output):
 
     return "execution_error"
 
-def run_test(test_content, implementation, label):
+
+def run_test(test_content, expected_test_hash, implementation, label):
 
     with tempfile.TemporaryDirectory(
         prefix=f"codesentinel_{label}_"
@@ -49,6 +58,23 @@ def run_test(test_content, implementation, label):
         # Copy the exact same test bytes.
         test_path = workdir / "test_same_artifact.py"
         test_path.write_bytes(test_content)
+
+        # Verify the copied test against the original hash.
+        copied_test_hash = sha256_file(test_path)
+        test_unchanged = copied_test_hash == expected_test_hash
+
+        if not test_unchanged:
+            return {
+                "version": label,
+                "exit_code": None,
+                "classification": "test_integrity_error",
+                "test_sha256": copied_test_hash,
+                "test_unchanged": False,
+                "output": (
+                    "The copied test file does not match "
+                    "the original."
+                ),
+            }
 
         try:
             process = subprocess.run(
@@ -73,6 +99,8 @@ def run_test(test_content, implementation, label):
                 "classification": classify_result(
                     process.returncode, output
                 ),
+                "test_sha256": copied_test_hash,
+                "test_unchanged": test_unchanged,
                 "output": output,
             }
 
@@ -81,6 +109,8 @@ def run_test(test_content, implementation, label):
                 "version": label,
                 "exit_code": None,
                 "classification": "timeout",
+                "test_sha256": copied_test_hash,
+                "test_unchanged": test_unchanged,
                 "output": "Execution exceeded 30 seconds.",
             }
 
@@ -95,22 +125,54 @@ def main():
     test_hash = hashlib.sha256(test_content).hexdigest()
 
     buggy_result = run_test(
-        test_content, BUGGY_FILE, "buggy"
+        test_content, test_hash, BUGGY_FILE, "buggy"
     )
 
     fixed_result = run_test(
-        test_content, FIXED_FILE, "fixed"
+        test_content, test_hash, FIXED_FILE, "fixed"
+    )
+
+    # Record expected behaviour and its current evidence source.
+    # Existing tests alone cannot establish a final oracle decision.
+    oracle_record = {
+        "expected_behavior": (
+            "An expense equal to the budget should be accepted."
+        ),
+        "source_type": "existing_tests",
+        "source_reference": (
+            "benchmarks/cases/001_budget_boundary/"
+            "test_same_artifact.py"
+        ),
+        "decision": "pending",
+    }
+
+    # Validate the oracle using our stricter validation rules.
+    oracle_validation = validate_oracle_record(oracle_record)
+
+    # Verify that both implementations used identical test bytes.
+    test_unchanged = (
+        buggy_result["test_unchanged"]
+        and fixed_result["test_unchanged"]
     )
 
     report = {
         "experiment_id": "001",
         "name": "Budget boundary validation",
         "timestamp": datetime.now(timezone.utc).isoformat(),
+
         "test_sha256": test_hash,
-        "test_unchanged": True,
+        "test_unchanged": test_unchanged,
+
+        "experiment_integrity": (
+            "verified" if test_unchanged else "failed"
+        ),
+
         "buggy": buggy_result,
         "fixed": fixed_result,
-        "oracle_status": "pending_human_review",
+
+        "oracle_record": oracle_record,
+        "oracle_status": oracle_validation["status"],
+        "oracle_validation": oracle_validation,
     }
 
     RESULT_DIR.mkdir(parents=True, exist_ok=True)

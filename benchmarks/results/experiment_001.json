@@ -1,20 +1,37 @@
 {
     "experiment_id": "001",
     "name": "Budget boundary validation",
-    "timestamp": "2026-12-11T17:46:00.206918+00:00",
+    "timestamp": "2026-12-11T19:34:49.000719+00:00",
     "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",
     "test_unchanged": true,
+    "experiment_integrity": "verified",
     "buggy": {
         "version": "buggy",
         "exit_code": 1,
         "classification": "assertion_failure",
-        "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_same_artifact.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_same_artifact.py::test_expense_equal_to_budget - assert False is ...\n1 failed in 0.06s\n"
+        "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",
+        "test_unchanged": true,
+        "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_same_artifact.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_same_artifact.py::test_expense_equal_to_budget - assert False is ...\n1 failed in 0.05s\n"
     },
     "fixed": {
         "version": "fixed",
         "exit_code": 0,
         "classification": "passed",
-        "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+        "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",
+        "test_unchanged": true,
+        "output": ".                                                                        [100%]\n1 passed in 0.02s\n"
     },
-    "oracle_status": "pending_human_review"
+    "oracle_record": {
+        "expected_behavior": "An expense equal to the budget should be accepted.",
+        "source_type": "existing_tests",
+        "source_reference": "benchmarks/cases/001_budget_boundary/test_same_artifact.py",
+        "decision": "pending"
+    },
+    "oracle_status": "pending_human_review",
+    "oracle_validation": {
+        "status": "pending_human_review",
+        "reasons": [
+            "Expected behaviour requires human review."
+        ]
+    }
 }

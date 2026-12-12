@@ -1,4 +1,3 @@
-
 from app.validation.oracle_validator import validate_oracle_record
 
 
@@ -8,13 +7,14 @@ def valid_record():
             "An expense equal to the budget should be accepted."
         ),
         "source_type": "specification",
-        "source_reference": "requirements.md#budget-boundary",
+        "source_reference": "docs/budget_rules.md",
         "decision": "accepted",
-        "reviewer": "human_reviewer",
+        "reviewer": "reviewer_01",
         "rationale": (
-            "The specification explicitly states that the "
-            "expense may equal the budget."
+            "The specification explicitly permits expenses "
+            "equal to the budget."
         ),
+        "reviewed_at": "2026-12-12T10:30:00+05:30",
     }
 
 
@@ -90,3 +90,44 @@ def test_invalid_decision_is_rejected():
     result = validate_oracle_record(record)
 
     assert result["status"] == "insufficient_evidence"
+
+
+def test_existing_tests_alone_cannot_accept_oracle():
+    record = valid_record()
+    record["source_type"] = "existing_tests"
+    record["source_reference"] = "tests/test_budget.py"
+
+    result = validate_oracle_record(record)
+
+    assert result["status"] == "pending_human_review"
+    assert any(
+        "independent evidence source" in reason
+        for reason in result["reasons"]
+    )
+
+
+def test_missing_review_timestamp_keeps_review_pending():
+    record = valid_record()
+    record.pop("reviewed_at")
+
+    result = validate_oracle_record(record)
+
+    assert result["status"] == "pending_human_review"
+
+
+def test_invalid_review_timestamp_keeps_review_pending():
+    record = valid_record()
+    record["reviewed_at"] = "not-a-valid-timestamp"
+
+    result = validate_oracle_record(record)
+
+    assert result["status"] == "pending_human_review"
+
+
+def test_timestamp_without_timezone_keeps_review_pending():
+    record = valid_record()
+    record["reviewed_at"] = "2026-12-12T10:30:00"
+
+    result = validate_oracle_record(record)
+
+    assert result["status"] == "pending_human_review"
