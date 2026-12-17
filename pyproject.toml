@@ -1,9 +1,17 @@
 [project]
+
 name = "codesentinel-ai"
 version = "0.1.0"
-description = "Intent-aware multi-agent framework for automated bug detection and test generation"
+description = "Intent-aware framework for automated bug detection and test generation"
 requires-python = ">=3.11,<3.14"
+dependencies = []
 
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

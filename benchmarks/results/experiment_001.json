@@ -1,13 +1,13 @@
 {
     "experiment_id": "001",
     "name": "Budget boundary validation",
-    "timestamp": "2026-12-17T17:39:06.561829+00:00",
+    "timestamp": "2026-12-17T18:25:45.875972+00:00",
     "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",
     "test_unchanged": true,
     "experiment_integrity": "verified",
     "requirement": {
         "requirement_id": "REQ-001",
-        "file": "benchmarks\\cases\\001_budget_boundary\\requirement.md",
+        "file": "benchmarks/cases/001_budget_boundary/requirement.md",
         "sha256": "b3e3aa1b3432157720fd3d4955373c2a4f58976535e6eb6c4c20b56632f010d5",
         "content": "\r\n# Requirement: Budget Boundary Validation\r\n\r\n## Requirement ID\r\nREQ-001\r\n\r\n## Benchmark Case\r\n001 - Budget Boundary Validation\r\n\r\n## Purpose\r\nVerify whether an expense equal to the available budget\r\nis accepted by the budget validation function.\r\n\r\n## Expected Behaviour\r\n\r\nAn expense equal to the budget must be accepted.\r\n\r\nFor example:\r\n\r\n- Expense: 100\r\n- Budget: 100\r\n- Expected result: True\r\n\r\n## Boundary Conditions\r\n\r\n| Expense | Budget | Expected |\r\n|---:|---:|---|\r\n| 50 | 100 | True |\r\n| 100 | 100 | True |\r\n| 120 | 100 | False |\r\n\r\n## Target Function\r\nis_within_budget(expense, budget)\r\n\r\n## Linked Test\r\ntest_same_artifact.py\r\n\r\n## Evidence Status\r\nIllustrative benchmark requirement.\r\n\r\nThis requirement was explicitly defined for the synthetic\r\nCodeSentinel demonstration case. It has not been independently\r\nadjudicated against an external specification or historical issue.\r\n\r\n## Oracle Status\r\npending_human_review\r\n\r\n## Validation Rule\r\nThe same test artifact must be executed against both buggy\r\nand fixed implementations.\r\n\r\nA failure on the buggy implementation and a pass on the\r\nfixed implementation are necessary experimental observations,\r\nbut do not independently prove that the requirement is correct.\r\n"
     },
@@ -17,7 +17,7 @@
         "classification": "assertion_failure",
         "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",
         "test_unchanged": true,
-        "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_same_artifact.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_same_artifact.py::test_expense_equal_to_budget - assert False is ...\n1 failed in 0.06s\n"
+        "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_same_artifact.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_same_artifact.py::test_expense_equal_to_budget - assert False is ...\n1 failed in 0.10s\n"
     },
     "fixed": {
         "version": "fixed",
@@ -25,7 +25,7 @@
         "classification": "passed",
         "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",
         "test_unchanged": true,
-        "output": ".                                                                        [100%]\n1 passed in 0.02s\n"
+        "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
     },
     "oracle_record": {
         "expected_behavior": "An expense equal to the budget should be accepted.",

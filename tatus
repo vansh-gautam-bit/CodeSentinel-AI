@@ -1,0 +1,196 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex 4a827a8..12ce693 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -1,5 +1,5 @@[m
+ .env[m
+[31m-.venv/[m
+[32m+[m[32m.venv*/[m
+ __pycache__/[m
+ *.py[cod][m
+ *.egg-info/[m
+[1mdiff --git a/README.md b/README.md[m
+[1mindex e69de29..20b9b41 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -0,0 +1,161 @@[m
+[32m+[m
+[32m+[m[32m# CodeSentinel AI[m
+[32m+[m
+[32m+[m[32mAn intent-aware framework for automated bug detection and test-case generation in software repositories.[m
+[32m+[m
+[32m+[m[32m## Overview[m
+[32m+[m
+[32m+[m[32mCodeSentinel AI is a Python-based research prototype designed to analyze software repositories, extract structural and intent-related information, correlate implementation code with existing tests, and evaluate buggy and fixed implementations.[m
+[32m+[m
+[32m+[m[32mThe current prototype includes:[m
+[32m+[m
+[32m+[m[32m- Python repository scanning.[m
+[32m+[m[32m- AST-based code analysis.[m
+[32m+[m[32m- Function and dependency analysis.[m
+[32m+[m[32m- Intent extraction from function definitions and docstrings.[m
+[32m+[m[32m- Test analysis and evidence correlation.[m
+[32m+[m[32m- Oracle evidence validation.[m
+[32m+[m[32m- Reproducible buggy-versus-fixed benchmark execution.[m
+[32m+[m
+[32m+[m[32m## Current Project Status[m
+[32m+[m
+[32m+[m[32mThe project is under active development.[m
+[32m+[m
+[32m+[m[32mThe current evaluation includes a synthetic benchmark:[m
+[32m+[m
+[32m+[m[32m**Experiment 001: Budget Boundary Validation**[m
+[32m+[m
+[32m+[m[32mIt checks whether an expense equal to the available budget is accepted.[m
+[32m+[m
+[32m+[m[32mThe same test artifact is executed against buggy and fixed implementations. Its SHA-256 hash is recorded to verify that the test remains unchanged.[m
+[32m+[m
+[32m+[m[32mThis is a synthetic demonstration, not a real-world bug evaluation.[m
+[32m+[m
+[32m+[m[32m## Requirements[m
+[32m+[m
+[32m+[m[32m- Python >=3.11 and <3.14[m
+[32m+[m[32m- pip[m
+[32m+[m[32m- Git[m
+[32m+[m
+[32m+[m[32mThe project has been developed and tested with Python 3.11.9.[m
+[32m+[m
+[32m+[m[32m## Installation[m
+[32m+[m
+[32m+[m[32mClone the repository:[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mgit clone https://github.com/vansh-gautam-bit/CodeSentinel-AI.git[m
+[32m+[m[32mcd CodeSentinel-AI[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mCreate a virtual environment:[m
+[32m+[m
+[32m+[m[32m### Windows PowerShell[m
+[32m+[m
+[32m+[m[32m```powershell[m
+[32m+[m[32mpython -m venv .venv[m
+[32m+[m[32m.\.venv\Scripts\Activate.ps1[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m### Linux / macOS[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mpython3 -m venv .venv[m
+[32m+[m[32msource .venv/bin/activate[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mInstall dependencies:[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mpython -m pip install --upgrade pip[m
+[32m+[m[32mpython -m pip install -r requirements.txt[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m## Running Tests[m
+[32m+[m
+[32m+[m[32mRun the complete test suite:[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mpython -m pytest -q[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mRun lint checks:[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mpython -m ruff check .[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m## Running the Synthetic Benchmark[m
+[32m+[m
+[32m+[m[32mExecute:[m
+[32m+[m
+[32m+[m[32m```bash[m
+[32m+[m[32mpython experiments/evaluation/run_same_test.py[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mThe experiment compares the same test artifact against:[m
+[32m+[m
+[32m+[m[32m1. The buggy implementation.[m
+[32m+[m[32m2. The fixed implementation.[m
+[32m+[m
+[32m+[m[32mThe generated report is saved to:[m
+[32m+[m
+[32m+[m[32m```text[m
+[32m+[m[32mbenchmarks/results/experiment_001.json[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m## Understanding the Experiment Report[m
+[32m+[m
+[32m+[m[32mThe JSON report records:[m
+[32m+[m
+[32m+[m[32m| Field | Meaning |[m
+[32m+[m[32m|---|---|[m
+[32m+[m[32m| experiment_id | Unique experiment identifier |[m
+[32m+[m[32m| test_sha256 | SHA-256 hash of the test artifact |[m
+[32m+[m[32m| test_unchanged | Whether the same test artifact was used |[m
+[32m+[m[32m| experiment_integrity | Integrity verification status |[m
+[32m+[m[32m| requirement | Linked requirement ID, file, hash and content |[m
+[32m+[m[32m| buggy | Result from the buggy implementation |[m
+[32m+[m[32m| fixed | Result from the fixed implementation |[m
+[32m+[m[32m| oracle_status | Human-review status of expected behavior |[m
+[32m+[m
+[32m+[m[32mPossible experiment classifications include:[m
+[32m+[m
+[32m+[m[32m- `passed`[m
+[32m+[m[32m- `assertion_failure`[m
+[32m+[m[32m- `collection_or_import_error`[m
+[32m+[m[32m- `execution_error`[m
+[32m+[m
+[32m+[m[32mAn experiment passing does not automatically establish that its requirement or oracle is correct.[m
+[32m+[m
+[32m+[m[32m## Benchmark Case[m
+[32m+[m
+[32m+[m[32mLocation:[m
+[32m+[m
+[32m+[m[32m```text[m
+[32m+[m[32mbenchmarks/cases/001_budget_boundary/[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mImportant files:[m
+[32m+[m
+[32m+[m[32m- `requirement.md` — written requirement REQ-001.[m
+[32m+[m[32m- `buggy.py` — intentionally incorrect implementation.[m
+[32m+[m[32m- `fixed.py` — corrected demonstration implementation.[m
+[32m+[m[32m- `test_same_artifact.py` — shared test artifact.[m
+[32m+[m
+[32m+[m[32m## Current Limitations[m
+[32m+[m
+[32m+[m[32m- The current benchmark is synthetic.[m
+[32m+[m[32m- Real-world bug evaluation is still pending.[m
+[32m+[m[32m- Oracle decisions require human review.[m
+[32m+[m[32m- Fair baseline comparisons are not yet complete.[m
+[32m+[m[32m- Execution isolation and security hardening remain future work.[m
+[32m+[m[32m- AI-based test generation and multi-agent evaluation are under development.[m
+[32m+[m
+[32m+[m[32m## Research Objective[m
+[32m+[m
+[32m+[m[32mThe broader objective is to investigate whether intent-aware analysis and multi-agent coordination can improve automated bug detection and test-case generation compared with code-only approaches.[m
+[32m+[m
+[32m+[m[32m## License[m
+[32m+[m
+[32m+[m[32mLicense information will be added when finalized.[m
+[1mdiff --git a/benchmarks/results/experiment_001.json b/benchmarks/results/experiment_001.json[m
+[1mindex 073f606..642fad6 100644[m
+[1m--- a/benchmarks/results/experiment_001.json[m
+[1m+++ b/benchmarks/results/experiment_001.json[m
+[36m@@ -1,13 +1,13 @@[m
+ {[m
+     "experiment_id": "001",[m
+     "name": "Budget boundary validation",[m
+[31m-    "timestamp": "2026-12-17T17:39:06.561829+00:00",[m
+[32m+[m[32m    "timestamp": "2026-12-17T18:25:45.875972+00:00",[m
+     "test_sha256": "dedee91ea5b3bc019f103edb0b2b4703f2d927c1f7670e6216071f8c74cd5418",[m
+     "test_unchanged": true,[m
+     "experiment_integrity": "verified",[m
+     "requirement": {[m
+         "requirement_id": "REQ-001",[m
+[31m-        "file": "benchmarks\\cases\\001_budget_boundary\\requirement.md",[m
+[32m+[m[32m        "file": "benchmarks/cases/001_budget_boundary/requirement.md",[m
+         "sha256": "b3e3aa1b3432157720fd3d4955373c2a4f58976535e6eb6c4c20b56632f010d5",[m
+         "content": "\r\n# Requirement: Budget Boundary Validation\r\n\r\n## Requirement ID\r\nREQ-001\r\n\r\n## Benchmark Case\r\n001 - Budget Boundary Validation\r\n\r\n## Purpose\r\nVerify whether an expense equal to the available budget\r\nis accepted by the budget validation function.\r\n\r\n## Expected Behaviour\r\n\r\nAn expense equal to the budget must be accepted.\r\n\r\nFor example:\r\n\r\n- Expense: 100\r\n- Budget: 100\r\n- Expected result: True\r\n\r\n## Boundary Conditions\r\n\r\n| Expense | Budget | Expected |\r\n|---:|---:|---|\r\n| 50 | 100 | True |\r\n| 100 | 100 | True |\r\n| 120 | 100 | False |\r
