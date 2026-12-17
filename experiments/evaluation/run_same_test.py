@@ -19,6 +19,7 @@ CASE_DIR = ROOT / "benchmarks" / "cases" / "001_budget_boundary"
 RESULT_DIR = ROOT / "benchmarks" / "results"
 
 TEST_FILE = CASE_DIR / "test_same_artifact.py"
+REQUIREMENT_FILE = CASE_DIR / "requirement.md"
 BUGGY_FILE = CASE_DIR / "buggy.py"
 FIXED_FILE = CASE_DIR / "fixed.py"
 
@@ -117,12 +118,22 @@ def run_test(test_content, expected_test_hash, implementation, label):
 
 def main():
 
-    for path in [TEST_FILE, BUGGY_FILE, FIXED_FILE]:
+    for path in [
+    TEST_FILE,
+    REQUIREMENT_FILE,
+    BUGGY_FILE,
+    FIXED_FILE,
+    ]: 
         if not path.exists():
             raise FileNotFoundError(f"Missing file: {path}")
 
     test_content = TEST_FILE.read_bytes()
     test_hash = hashlib.sha256(test_content).hexdigest()
+
+    requirement_content = REQUIREMENT_FILE.read_bytes()
+    requirement_hash = hashlib.sha256(
+        requirement_content
+    ).hexdigest()
 
     buggy_result = run_test(
         test_content, test_hash, BUGGY_FILE, "buggy"
@@ -166,6 +177,17 @@ def main():
         "experiment_integrity": (
             "verified" if test_unchanged else "failed"
         ),
+
+        "requirement": {
+            "requirement_id": "REQ-001",
+            "file": (
+                REQUIREMENT_FILE.resolve().relative_to(ROOT).as_posix()
+                if REQUIREMENT_FILE.resolve().is_relative_to(ROOT)
+                else REQUIREMENT_FILE.name
+            ),
+            "sha256": requirement_hash,
+            "content": requirement_content.decode("utf-8"),
+        },
 
         "buggy": buggy_result,
         "fixed": fixed_result,
