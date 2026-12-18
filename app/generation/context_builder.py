@@ -67,11 +67,21 @@ def build_function_context(
             ),
         }
 
+       
         # Run coverage analysis only when candidate scenarios are supplied.
         if candidate_cases is not None:
-            function_candidates = candidate_cases.get(
-                function_name, []
-            )
+            function_candidates = candidate_cases.get(function_name)
+
+            if function_candidates is None:
+                function_candidates = next(
+                    (
+                        cases
+                        for target, cases in candidate_cases.items()
+                        if target.split("(", 1)[0].strip()
+                        == function_name
+                    ),
+                    [],
+                )
 
             function_context["coverage_analysis"] = (
                 detect_coverage_gaps(
@@ -80,7 +90,6 @@ def build_function_context(
                     test_analysis=test_analysis,
                 )
             )
-
         contexts.append(function_context)
 
     return {

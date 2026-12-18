@@ -1,5 +1,57 @@
+from pathlib import Path
+
+from app.analysis.requirement_analyzer import (
+    analyze_requirement_file,
+)
 from app.analysis.test_analyzer import analyze_test_source
 from app.generation.context_builder import build_function_context
+
+
+def test_requirement_to_coverage_analysis_pipeline():
+    requirement_path = (
+        Path(__file__).parent.parent
+        / "benchmarks"
+        / "cases"
+        / "001_budget_boundary"
+        / "requirement.md"
+    )
+
+    implementation = {
+        "functions": [
+            {
+                "name": "is_within_budget",
+                "arguments": ["expense", "budget"],
+                "docstring": "Check whether an expense fits the budget.",
+            }
+        ]
+    }
+
+    test_source = """
+def test_budget_boundary():
+    assert is_within_budget(100, 100) is True
+"""
+
+    test_analysis = analyze_test_source(test_source)
+
+    requirement = analyze_requirement_file(requirement_path)
+
+    result = build_function_context(
+        implementation,
+        test_analysis,
+        candidate_cases=requirement["candidate_cases"],
+    )
+
+    context = result["functions"][0]
+    coverage = context["coverage_analysis"]
+
+    assert requirement["scenario_count"] == 3
+    assert coverage["candidate_count"] == 3
+    assert coverage["covered_count"] == 1
+    assert coverage["gap_count"] == 2
+
+    assert coverage["status"] == "candidate_gaps_found"
+
+    assert requirement["oracle_status"] == "pending_human_review"
 
 
 def test_context_builder_includes_structured_assertion_evidence():
