@@ -1,6 +1,7 @@
-
 import ast
 from pathlib import Path
+
+from app.analysis.assertion_analyzer import analyze_assertion
 
 
 class TestFunctionVisitor(ast.NodeVisitor):
@@ -8,6 +9,7 @@ class TestFunctionVisitor(ast.NodeVisitor):
 
     def __init__(self):
         self.assertions = []
+        self.structured_assertions = []
         self.function_calls = []
 
     def visit_Assert(self, node):
@@ -15,6 +17,11 @@ class TestFunctionVisitor(ast.NodeVisitor):
             "line": node.lineno,
             "expression": ast.unparse(node.test),
         })
+
+        self.structured_assertions.append(
+            analyze_assertion(node)
+        )
+
         self.generic_visit(node)
 
     def visit_Call(self, node):
@@ -65,6 +72,7 @@ def analyze_test_source(source: str, filename: str = "<unknown>") -> dict:
             "line": node.lineno,
             "is_async": isinstance(node, ast.AsyncFunctionDef),
             "assertions": visitor.assertions,
+            "structured_assertions": visitor.structured_assertions,
             "function_calls": visitor.function_calls,
         })
 

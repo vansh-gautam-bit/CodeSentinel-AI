@@ -1,4 +1,47 @@
+from app.analysis.test_analyzer import analyze_test_source
 from app.generation.context_builder import build_function_context
+
+
+def test_context_builder_includes_structured_assertion_evidence():
+    implementation = {
+        "functions": [
+            {
+                "name": "is_within_budget",
+                "arguments": ["expense", "budget"],
+                "docstring": "Check whether an expense fits the budget.",
+            }
+        ]
+    }
+
+    test_source = """
+def test_budget_boundary():
+    assert is_within_budget(100, 100) is True
+"""
+
+    test_analysis = analyze_test_source(test_source)
+
+    result = build_function_context(
+        implementation,
+        test_analysis,
+    )
+
+    context = result["functions"][0]
+    test = context["existing_tests"][0]
+
+    assert test["test_name"] == "test_budget_boundary"
+
+    assert len(test["structured_assertions"]) == 1
+
+    assertion = test["structured_assertions"][0]
+
+    assert assertion["function"] == "is_within_budget"
+    assert assertion["operator"] == "is"
+    assert assertion["expected"]["value"] is True
+
+    assert [
+        argument["value"]
+        for argument in assertion["arguments"]
+    ] == [100, 100]
 
 
 def test_context_builder_matches_test_to_implementation():

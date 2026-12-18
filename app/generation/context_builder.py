@@ -40,8 +40,11 @@ def build_function_context(
                     assertion.get("expression")
                     for assertion in test.get("assertions", [])
                 ],
+                "structured_assertions": test.get(
+                    "structured_assertions", []
+                ),
                 "matched_calls": matched_calls,
-                "evidence_scope": "same_test_function",
+                 "evidence_scope": "same_test_function",
             })
 
         contexts.append({
