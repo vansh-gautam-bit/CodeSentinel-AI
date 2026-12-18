@@ -1,4 +1,4 @@
-
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -52,6 +52,11 @@ def run_candidate_tests(
             encoding="utf-8",
         )
 
+        written_test_content = test_path.read_bytes()
+        test_artifact_sha256 = hashlib.sha256(
+            written_test_content
+        ).hexdigest()
+
         start_time = time.monotonic()
 
         try:
@@ -90,6 +95,7 @@ def run_candidate_tests(
                 "exit_code": process.returncode,
                 "duration_seconds": round(duration, 4),
                 "timed_out": False,
+                "test_artifact_sha256": test_artifact_sha256,
                 "output": output,
             }
 
@@ -101,6 +107,7 @@ def run_candidate_tests(
                 "exit_code": None,
                 "duration_seconds": round(duration, 4),
                 "timed_out": True,
+                "test_artifact_sha256": test_artifact_sha256,
                 "output": (
                     error.stdout or b""
                 ).decode("utf-8", errors="replace")

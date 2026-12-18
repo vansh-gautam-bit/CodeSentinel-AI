@@ -1,8 +1,14 @@
 
 import hashlib
+import os
 from pathlib import Path
 
 from app.execution.candidate_test_runner import run_candidate_tests
+
+
+def calculate_sha256(content: str) -> str:
+    """Calculate SHA-256 hash of test artifact content."""
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
 def evaluate_bug_detection(
@@ -11,15 +17,7 @@ def evaluate_bug_detection(
     buggy_implementation: str | Path,
     fixed_implementation: str | Path,
 ) -> dict:
-    """
-    Evaluate the same combined test artifact against buggy
-    and fixed implementations.
-
-    A detection is recorded when the buggy version fails
-    and the fixed version passes.
-
-    This is experimental evidence, not independent oracle proof.
-    """
+    """Evaluate identical test artifacts against buggy and fixed code."""
 
     original_path = Path(original_test_file).resolve()
 
@@ -30,36 +28,54 @@ def evaluate_bug_detection(
 
     original_test_code = original_path.read_text(encoding="utf-8")
 
-    # Combine original test evidence and generated candidate tests.
     combined_test_code = (
         original_test_code
         + "\n\n"
         + generated_test_code
     )
 
-    test_hash = hashlib.sha256(
-        combined_test_code.encode("utf-8")
-    ).hexdigest()
+    test_content = (
+        "from target import *\n\n"
+        + combined_test_code
+    )
 
-    # Run identical test content against both implementations.
+    platform_test_content = test_content.replace(
+        "\n",
+        os.linesep,
+    )
+
+    original_hash = calculate_sha256(platform_test_content)
+
     buggy_result = run_candidate_tests(
         implementation_file=buggy_implementation,
         generated_test_code=combined_test_code,
     )
+
+    buggy_hash = buggy_result.get("test_artifact_sha256")
 
     fixed_result = run_candidate_tests(
         implementation_file=fixed_implementation,
         generated_test_code=combined_test_code,
     )
 
+    fixed_hash = fixed_result.get("test_artifact_sha256")
+
+    artifact_unchanged = (
+        buggy_hash is not None
+        and fixed_hash is not None
+        and buggy_hash == fixed_hash
+        and buggy_hash == original_hash
+    )
+
     bug_detected = (
-        buggy_result["status"] != "passed"
+        artifact_unchanged
+        and buggy_result["status"] != "passed"
         and fixed_result["status"] == "passed"
     )
 
     return {
-        "test_artifact_sha256": test_hash,
-        "test_artifact_unchanged": True,
+        "test_artifact_sha256": original_hash,
+        "test_artifact_unchanged": artifact_unchanged,
         "buggy": buggy_result,
         "fixed": fixed_result,
         "bug_detected": bug_detected,
