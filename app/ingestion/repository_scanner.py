@@ -1,8 +1,10 @@
+
 from pathlib import Path
 
 EXCLUDED_DIRS = {
     ".git",
     ".venv",
+    ".venv-review",
     "venv",
     "__pycache__",
     ".pytest_cache",
@@ -10,6 +12,7 @@ EXCLUDED_DIRS = {
     "build",
     "dist",
     "node_modules",
+    "site-packages",
 }
 
 
@@ -17,7 +20,7 @@ def scan_repository(repo_path: str) -> list[dict]:
     """
     Discover Python files in a repository.
 
-    Returns file metadata without executing any repository code.
+    Returns file metadata without executing repository code.
     """
 
     root = Path(repo_path).resolve()
@@ -31,15 +34,23 @@ def scan_repository(repo_path: str) -> list[dict]:
     discovered_files = []
 
     for file_path in root.rglob("*.py"):
-        if any(part in EXCLUDED_DIRS for part in file_path.parts):
+        relative_path = file_path.relative_to(root)
+
+        if any(
+            part in EXCLUDED_DIRS
+            for part in relative_path.parts[:-1]
+        ):
             continue
 
         if file_path.is_symlink():
             continue
 
         discovered_files.append({
-            "path": file_path.relative_to(root).as_posix(),
+            "path": relative_path.as_posix(),
             "size_bytes": file_path.stat().st_size,
         })
 
-    return sorted(discovered_files, key=lambda item: item["path"])
+    return sorted(
+        discovered_files,
+        key=lambda item: item["path"],
+    )

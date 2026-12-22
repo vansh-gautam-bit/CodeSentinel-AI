@@ -1,0 +1,256 @@
+{
+    "schema_version": "2.0",
+    "experiment_id": "integrated_001",
+    "timestamp_utc": "2026-12-22T16:50:22.349116+00:00",
+    "metadata": {
+        "experiment_id": "integrated_001",
+        "timestamp_utc": "2026-12-22T16:50:22.349116+00:00"
+    },
+    "requirement": {
+        "requirement_id": "REQ-001",
+        "target_function": "is_within_budget(expense, budget)",
+        "oracle_status": "pending_human_review",
+        "scenario_count": 3
+    },
+    "generation": {
+        "generated_test_count": 2,
+        "status": "tests_generated",
+        "details": {
+            "requirement": {
+                "requirement_id": "REQ-001",
+                "target_function": "is_within_budget(expense, budget)",
+                "oracle_status": "pending_human_review",
+                "scenario_count": 3
+            },
+            "analysis": {
+                "total_functions": 1,
+                "functions": [
+                    {
+                        "function": "is_within_budget",
+                        "parameters": [
+                            "amount",
+                            "budget"
+                        ],
+                        "docstring": "Check whether an expense is within the given budget.",
+                        "existing_tests": [
+                            {
+                                "test_name": "test_boundary_condition",
+                                "assertions": [
+                                    "is_within_budget(100, 100) is True"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 5,
+                                        "expression": "is_within_budget(100, 100) is True",
+                                        "function": "is_within_budget",
+                                        "arguments": [
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "is",
+                                        "expected": {
+                                            "value": true,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "is_within_budget",
+                                        "line": 5
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_boundary_condition",
+                                "assertions": [
+                                    "is_within_budget(100, 100) is True"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 5,
+                                        "expression": "is_within_budget(100, 100) is True",
+                                        "function": "is_within_budget",
+                                        "arguments": [
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "is",
+                                        "expected": {
+                                            "value": true,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "is_within_budget",
+                                        "line": 5
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_expense_equal_to_budget",
+                                "assertions": [
+                                    "is_within_budget(100, 100) is True"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 7,
+                                        "expression": "is_within_budget(100, 100) is True",
+                                        "function": "is_within_budget",
+                                        "arguments": [
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "is",
+                                        "expected": {
+                                            "value": true,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "is_within_budget",
+                                        "line": 7
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            }
+                        ],
+                        "evidence_status": "existing_test_evidence",
+                        "coverage_analysis": {
+                            "function": "is_within_budget",
+                            "candidate_count": 3,
+                            "covered_count": 1,
+                            "gap_count": 2,
+                            "covered_cases": [
+                                {
+                                    "arguments": [
+                                        100,
+                                        100
+                                    ],
+                                    "operator": "is",
+                                    "expected": true,
+                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\001_budget_boundary\\requirement.md"
+                                }
+                            ],
+                            "candidate_gaps": [
+                                {
+                                    "arguments": [
+                                        50,
+                                        100
+                                    ],
+                                    "operator": "is",
+                                    "expected": true,
+                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\001_budget_boundary\\requirement.md"
+                                },
+                                {
+                                    "arguments": [
+                                        120,
+                                        100
+                                    ],
+                                    "operator": "is",
+                                    "expected": false,
+                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\001_budget_boundary\\requirement.md"
+                                }
+                            ],
+                            "status": "candidate_gaps_found"
+                        }
+                    }
+                ]
+            },
+            "generated_tests": [
+                {
+                    "function": "is_within_budget",
+                    "generated_count": 2,
+                    "test_code": "def test_generated_candidate_cases():\n    assert is_within_budget(50, 100) is True\n    assert is_within_budget(120, 100) is False\n",
+                    "status": "tests_generated"
+                }
+            ],
+            "generated_test_count": 2,
+            "status": "tests_generated"
+        }
+    },
+    "execution": {
+        "total_runs": 1,
+        "passed": 1,
+        "failed": 0,
+        "timed_out": 0,
+        "total_duration_seconds": 0.875,
+        "average_duration_seconds": 0.875,
+        "results": [
+            {
+                "test_id": "candidate_001",
+                "function": "is_within_budget",
+                "status": "passed",
+                "duration_seconds": 0.875,
+                "timed_out": false,
+                "exit_code": 0,
+                "test_artifact_sha256": "c61bd5f93eaf9d5405c605d9252f6aaf9ace4093d5a41a60a9d82268ca45b92c",
+                "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+            }
+        ],
+        "status": "passed"
+    },
+    "bug_detection": {
+        "status": "bug_detected",
+        "detected_count": 1,
+        "evaluated_count": 1,
+        "results": [
+            {
+                "test_id": "candidate_001",
+                "test_artifact_sha256": "bf9bd968d98ecdf578095caa48ad8da2de0823e52e6a88fc6d6801190adb02e2",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "assertion_failure",
+                    "exit_code": 1,
+                    "duration_seconds": 0.656,
+                    "timed_out": false,
+                    "test_artifact_sha256": "bf9bd968d98ecdf578095caa48ad8da2de0823e52e6a88fc6d6801190adb02e2",
+                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed, 1 passed in 0.08s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.984,
+                    "timed_out": false,
+                    "test_artifact_sha256": "bf9bd968d98ecdf578095caa48ad8da2de0823e52e6a88fc6d6801190adb02e2",
+                    "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+                },
+                "bug_detected": true,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_detected"
+            }
+        ],
+        "oracle_status": "pending_human_review"
+    },
+    "integrity": {
+        "status": "verified"
+    },
+    "overall_status": "completed"
+}
