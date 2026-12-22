@@ -1,0 +1,220 @@
+{
+    "schema_version": "2.0",
+    "experiment_id": "experiment_003",
+    "timestamp_utc": "2026-12-22T17:43:46.012291+00:00",
+    "metadata": {
+        "experiment_id": "experiment_003",
+        "timestamp_utc": "2026-12-22T17:43:46.012291+00:00"
+    },
+    "requirement": {
+        "requirement_id": "REQ-003",
+        "target_function": "is_eligible(age, minimum_age)",
+        "oracle_status": "pending_human_review",
+        "scenario_count": 3
+    },
+    "generation": {
+        "generated_test_count": 1,
+        "status": "tests_generated",
+        "details": {
+            "requirement": {
+                "requirement_id": "REQ-003",
+                "target_function": "is_eligible(age, minimum_age)",
+                "oracle_status": "pending_human_review",
+                "scenario_count": 3
+            },
+            "analysis": {
+                "total_functions": 1,
+                "functions": [
+                    {
+                        "function": "is_eligible",
+                        "parameters": [
+                            "age",
+                            "minimum_age"
+                        ],
+                        "docstring": "Check whether a person meets the minimum age.",
+                        "existing_tests": [
+                            {
+                                "test_name": "test_below_minimum_age",
+                                "assertions": [
+                                    "is_eligible(17, 18) is False"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 5,
+                                        "expression": "is_eligible(17, 18) is False",
+                                        "function": "is_eligible",
+                                        "arguments": [
+                                            {
+                                                "value": 17,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 18,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "is",
+                                        "expected": {
+                                            "value": false,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "is_eligible",
+                                        "line": 5
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_equal_to_minimum_age",
+                                "assertions": [
+                                    "is_eligible(18, 18) is True"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 9,
+                                        "expression": "is_eligible(18, 18) is True",
+                                        "function": "is_eligible",
+                                        "arguments": [
+                                            {
+                                                "value": 18,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 18,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "is",
+                                        "expected": {
+                                            "value": true,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "is_eligible",
+                                        "line": 9
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            }
+                        ],
+                        "evidence_status": "existing_test_evidence",
+                        "coverage_analysis": {
+                            "function": "is_eligible",
+                            "candidate_count": 3,
+                            "covered_count": 2,
+                            "gap_count": 1,
+                            "covered_cases": [
+                                {
+                                    "arguments": [
+                                        17,
+                                        18
+                                    ],
+                                    "operator": "is",
+                                    "expected": false,
+                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\003_age_eligibility\\requirement.md"
+                                },
+                                {
+                                    "arguments": [
+                                        18,
+                                        18
+                                    ],
+                                    "operator": "is",
+                                    "expected": true,
+                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\003_age_eligibility\\requirement.md"
+                                }
+                            ],
+                            "candidate_gaps": [
+                                {
+                                    "arguments": [
+                                        20,
+                                        18
+                                    ],
+                                    "operator": "is",
+                                    "expected": true,
+                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\003_age_eligibility\\requirement.md"
+                                }
+                            ],
+                            "status": "candidate_gaps_found"
+                        }
+                    }
+                ]
+            },
+            "generated_tests": [
+                {
+                    "function": "is_eligible",
+                    "generated_count": 1,
+                    "test_code": "def test_generated_candidate_cases():\n    assert is_eligible(20, 18) is True\n",
+                    "status": "tests_generated"
+                }
+            ],
+            "generated_test_count": 1,
+            "status": "tests_generated"
+        }
+    },
+    "execution": {
+        "total_runs": 1,
+        "passed": 1,
+        "failed": 0,
+        "timed_out": 0,
+        "total_duration_seconds": 0.781,
+        "average_duration_seconds": 0.781,
+        "results": [
+            {
+                "test_id": "candidate_001",
+                "function": "is_eligible",
+                "status": "passed",
+                "duration_seconds": 0.781,
+                "timed_out": false,
+                "exit_code": 0,
+                "test_artifact_sha256": "a69702d07a0289d9e1e5239ff4bfc208843f42eb136792cf6f2ced1f94f74444",
+                "output": ".                                                                        [100%]\n1 passed in 0.03s\n"
+            }
+        ],
+        "status": "passed"
+    },
+    "bug_detection": {
+        "status": "bug_detected",
+        "detected_count": 1,
+        "evaluated_count": 1,
+        "results": [
+            {
+                "test_id": "candidate_001",
+                "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "assertion_failure",
+                    "exit_code": 1,
+                    "duration_seconds": 0.671,
+                    "timed_out": false,
+                    "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 2 passed in 0.09s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.547,
+                    "timed_out": false,
+                    "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
+                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                },
+                "bug_detected": true,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_detected"
+            }
+        ],
+        "oracle_status": "pending_human_review"
+    },
+    "integrity": {
+        "status": "verified"
+    },
+    "overall_status": "completed"
+}
