@@ -120,3 +120,38 @@ def test_handles_missing_test_evidence(repository_analysis):
     )
 
     assert result["test_analysis"]["tests"] == []
+
+def test_selects_explicit_preferred_implementation(repository_analysis):
+    repository_analysis["files"].append({
+        "path": "benchmarks/cases/001_budget_boundary/fixed.py",
+        "analysis": {
+            "functions": [{
+                "name": "is_within_budget",
+                "arguments": ["amount", "budget"],
+            }],
+            "intent": [],
+        },
+    })
+
+    repository_analysis["files"].append({
+        "path": "benchmarks/cases/001_budget_boundary/buggy.py",
+        "analysis": {
+            "functions": [{
+                "name": "is_within_budget",
+                "arguments": ["amount", "budget"],
+            }],
+            "intent": [],
+        },
+    })
+
+    result = build_generation_inputs(
+        repository_analysis,
+        "is_within_budget",
+        preferred_source_file=(
+            "benchmarks/cases/001_budget_boundary/fixed.py"
+        ),
+    )
+
+    assert result["implementation_file"] == (
+        "benchmarks/cases/001_budget_boundary/fixed.py"
+    )

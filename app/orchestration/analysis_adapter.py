@@ -1,10 +1,14 @@
 
 import re
+from pathlib import Path
 
 
 def _extract_function_name(target_function: str) -> str:
-    """Extract the function name from a name or full signature."""
-    match = re.match(r"^\s*([a-zA-Z_]\w*)\s*(?:\(.*\))?\s*$", target_function)
+    """Extract a function name from a name or full signature."""
+    match = re.match(
+        r"^\s*([a-zA-Z_]\w*)\s*(?:\(.*\))?\s*$",
+        target_function,
+    )
 
     if not match:
         raise ValueError(
@@ -14,12 +18,12 @@ def _extract_function_name(target_function: str) -> str:
     return match.group(1)
 
 
-
 def build_generation_inputs(
     repository_analysis: dict,
     target_function: str,
+    preferred_source_file: str | Path | None = None,
 ) -> dict:
-    """Build generation inputs, preferring the fixed benchmark implementation."""
+    """Build generation inputs using an explicitly selected implementation."""
     function_name = _extract_function_name(target_function)
 
     implementation_functions = []
@@ -29,7 +33,7 @@ def build_generation_inputs(
         file_path = file_info["path"]
         analysis = file_info.get("analysis", {})
 
-        is_test_file = file_path.split("/")[-1].startswith("test_")
+        is_test_file = Path(file_path).name.startswith("test_")
 
         if is_test_file:
             test_analysis = analysis.get("test_analysis", {})
@@ -55,24 +59,24 @@ def build_generation_inputs(
                 "source_file": file_path,
             })
 
+    if preferred_source_file is not None:
+        preferred = Path(preferred_source_file).as_posix()
+
+        implementation_functions = [
+            item for item in implementation_functions
+            if Path(item["source_file"]).as_posix() == preferred
+        ]
+
     if not implementation_functions:
         raise ValueError(
             f"Implementation function not found: {function_name}"
         )
 
     if len(implementation_functions) > 1:
-        fixed_matches = [
-            item for item in implementation_functions
-            if item["source_file"].endswith("/fixed.py")
-        ]
-
-        if len(fixed_matches) == 1:
-            implementation_functions = fixed_matches
-        else:
-            raise ValueError(
-                f"Multiple implementations found for {function_name}. "
-                "Please provide a more specific target."
-            )
+        raise ValueError(
+            f"Multiple implementations found for {function_name}. "
+            "Provide a specific preferred_source_file."
+        )
 
     selected = implementation_functions[0]
 

@@ -30,9 +30,18 @@ def run_repository_pipeline(
 
     repository_analysis = analyze_repository(str(repo_root))
 
+    preferred_implementation = requirement_file.parent / "fixed.py"
+    preferred_source_file = None
+
+    if preferred_implementation.is_file():
+        preferred_source_file = (
+            preferred_implementation.relative_to(repo_root).as_posix()
+        )
+
     inputs = build_generation_inputs(
         repository_analysis=repository_analysis,
         target_function=target_function,
+        preferred_source_file=preferred_source_file,
     )
 
     implementation_file = (
@@ -110,9 +119,7 @@ def run_repository_pipeline(
             "status": "not_evaluated",
             "reason": "Required benchmark files were not found.",
         }
-        integrity = {
-            "status": "not_provided",
-        }
+        integrity = {"status": "not_provided"}
 
     report_result = save_experiment_report(
         pipeline_result=pipeline_result,
