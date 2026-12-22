@@ -62,14 +62,30 @@ def run_repository_pipeline(
 
     bug_detection_results = []
 
-    if all(
+    benchmark_files_exist = all(
         path.is_file()
         for path in (
             original_test_file,
             buggy_implementation,
             fixed_implementation,
         )
-    ):
+    )
+
+    if benchmark_files_exist:
+        # Evaluate the original benchmark artifact independently.
+        original_evaluation = evaluate_bug_detection(
+            original_test_file=original_test_file,
+            generated_test_code="",
+            buggy_implementation=buggy_implementation,
+            fixed_implementation=fixed_implementation,
+        )
+
+        bug_detection_results.append({
+            "test_id": "original_artifact",
+            **original_evaluation,
+        })
+
+        # Evaluate each generated candidate separately.
         for index, generated in enumerate(
             pipeline_result["generation"]["generated_tests"],
             start=1,
@@ -91,6 +107,11 @@ def run_repository_pipeline(
             for result in bug_detection_results
         )
 
+        integrity_verified = all(
+            result["test_artifact_unchanged"]
+            for result in bug_detection_results
+        )
+
         bug_detection = {
             "status": (
                 "bug_detected"
@@ -106,14 +127,11 @@ def run_repository_pipeline(
         integrity = {
             "status": (
                 "verified"
-                if bug_detection_results
-                and all(
-                    result["test_artifact_unchanged"]
-                    for result in bug_detection_results
-                )
+                if bug_detection_results and integrity_verified
                 else "failed"
             ),
         }
+
     else:
         bug_detection = {
             "status": "not_evaluated",

@@ -1,53 +1,62 @@
+
 import re
 from pathlib import Path
 
 
+def _parse_value(value: str):
+    """Parse numeric and boolean requirement values."""
+    normalized = value.strip().lower()
+
+    if normalized == "true":
+        return True
+
+    if normalized == "false":
+        return False
+
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", normalized):
+        return (
+            float(normalized)
+            if "." in normalized
+            else int(normalized)
+        )
+
+    return None
+
+
 def analyze_requirement_file(file_path: str | Path) -> dict:
     """
-    Extract explicit boundary scenarios from a Markdown requirement.
+    Extract explicit scenarios from a Markdown Boundary Conditions table.
 
-    Only extracts rows from the Boundary Conditions table.
+    Supports numeric and boolean arguments.
     Does not invent scenarios or expected behavior.
     """
-
     path = Path(file_path)
     content = path.read_text(encoding="utf-8")
 
     requirement_id_match = re.search(
-        r"## Requirement ID\s*\n([^\n]+)",
-        content,
+        r"## Requirement ID\s*\n([^\n]+)", content
     )
-
     target_function_match = re.search(
-        r"## Target Function\s*\n([^\n]+)",
-        content,
+        r"## Target Function\s*\n([^\n]+)", content
     )
-
     oracle_status_match = re.search(
-        r"## Oracle Status\s*\n([^\n]+)",
-        content,
+        r"## Oracle Status\s*\n([^\n]+)", content
     )
 
     requirement_id = (
         requirement_id_match.group(1).strip()
-        if requirement_id_match
-        else None
+        if requirement_id_match else None
     )
-
     target_function = (
         target_function_match.group(1).strip()
-        if target_function_match
-        else None
+        if target_function_match else None
     )
-
     oracle_status = (
         oracle_status_match.group(1).strip()
-        if oracle_status_match
-        else "unknown"
+        if oracle_status_match else "unknown"
     )
 
     scenarios = []
-
     in_boundary_table = False
 
     for line in content.splitlines():
@@ -68,40 +77,26 @@ def analyze_requirement_file(file_path: str | Path) -> dict:
             for column in stripped.strip("|").split("|")
         ]
 
-        # Skip Markdown table headers and separators.
         if len(columns) != 3:
             continue
 
-        if columns[0].lower() == "expense":
+        if all(re.fullmatch(r":?-+:?", c) for c in columns):
             continue
 
-        if all(
-            re.fullmatch(r":?-+:?", column)
-            for column in columns
-        ):
+        first = _parse_value(columns[0])
+        second = _parse_value(columns[1])
+        expected = _parse_value(columns[2])
+
+        if first is None or second is None:
             continue
 
-        expense = re.fullmatch(r"-?\d+(?:\.\d+)?", columns[0])
-        budget = re.fullmatch(r"-?\d+(?:\.\d+)?", columns[1])
-        expected = columns[2].lower()
-
-        if not expense or not budget:
-            continue
-
-        if expected not in {"true", "false"}:
+        if not isinstance(expected, bool):
             continue
 
         scenarios.append({
-            "arguments": [
-                float(expense.group())
-                if "." in expense.group()
-                else int(expense.group()),
-                float(budget.group())
-                if "." in budget.group()
-                else int(budget.group()),
-            ],
+            "arguments": [first, second],
             "operator": "is",
-            "expected": expected == "true",
+            "expected": expected,
             "source": str(path),
         })
 

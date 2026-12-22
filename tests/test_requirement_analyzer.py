@@ -61,3 +61,69 @@ def test_reports_scenario_extraction_status():
 
     assert result["scenario_count"] == 3
     assert result["status"] == "scenarios_extracted"
+
+
+def test_extracts_boolean_boundary_scenarios(tmp_path):
+    requirement = tmp_path / "boolean_requirement.md"
+
+    requirement.write_text(
+        """# Requirement: Access Permission
+
+## Requirement ID
+REQ-004
+
+## Boundary Conditions
+
+| Is Admin | Is Owner | Expected |
+|---|---|---|
+| True | False | True |
+| False | True | True |
+| False | False | False |
+
+## Target Function
+has_access(is_admin, is_owner)
+
+## Oracle Status
+pending_human_review
+""",
+        encoding="utf-8",
+    )
+
+    result = analyze_requirement_file(requirement)
+
+    scenarios = result["candidate_cases"][
+        "has_access(is_admin, is_owner)"
+    ]
+
+    assert len(scenarios) == 3
+    assert scenarios[0]["arguments"] == [True, False]
+    assert scenarios[0]["expected"] is True
+    assert scenarios[1]["arguments"] == [False, True]
+    assert scenarios[2]["arguments"] == [False, False]
+    assert scenarios[2]["expected"] is False
+
+
+def test_ignores_invalid_boolean_table_rows(tmp_path):
+    requirement = tmp_path / "invalid_requirement.md"
+
+    requirement.write_text(
+        """## Requirement ID
+REQ-INVALID
+
+## Boundary Conditions
+
+| Is Admin | Is Owner | Expected |
+|---|---|---|
+| True | False | True |
+| Maybe | False | True |
+| False | False | Unknown |
+
+## Target Function
+has_access(is_admin, is_owner)
+""",
+        encoding="utf-8",
+    )
+
+    result = analyze_requirement_file(requirement)
+
+    assert result["scenario_count"] == 1

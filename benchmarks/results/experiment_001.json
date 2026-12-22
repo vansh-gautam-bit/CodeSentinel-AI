@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_001",
-    "timestamp_utc": "2026-12-22T17:51:29.251767+00:00",
+    "timestamp_utc": "2026-12-22T18:18:42.841728+00:00",
     "metadata": {
         "experiment_id": "experiment_001",
-        "timestamp_utc": "2026-12-22T17:51:29.251767+00:00"
+        "timestamp_utc": "2026-12-22T18:18:42.841728+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-001",
@@ -273,27 +273,51 @@
         "passed": 1,
         "failed": 0,
         "timed_out": 0,
-        "total_duration_seconds": 0.547,
-        "average_duration_seconds": 0.547,
+        "total_duration_seconds": 0.641,
+        "average_duration_seconds": 0.641,
         "results": [
             {
                 "test_id": "candidate_001",
                 "function": "is_within_budget",
                 "status": "passed",
-                "duration_seconds": 0.547,
+                "duration_seconds": 0.641,
                 "timed_out": false,
                 "exit_code": 0,
                 "test_artifact_sha256": "c61bd5f93eaf9d5405c605d9252f6aaf9ace4093d5a41a60a9d82268ca45b92c",
-                "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+                "output": ".                                                                        [100%]\n1 passed in 0.03s\n"
             }
         ],
         "status": "passed"
     },
     "bug_detection": {
         "status": "bug_detected",
-        "detected_count": 1,
-        "evaluated_count": 1,
+        "detected_count": 2,
+        "evaluated_count": 2,
         "results": [
+            {
+                "test_id": "original_artifact",
+                "test_artifact_sha256": "3f1bef1e9210a63a681df992ad974f4e1a0012dbe23b766b00d5c74d29e4bebc",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "assertion_failure",
+                    "exit_code": 1,
+                    "duration_seconds": 1.047,
+                    "timed_out": false,
+                    "test_artifact_sha256": "3f1bef1e9210a63a681df992ad974f4e1a0012dbe23b766b00d5c74d29e4bebc",
+                    "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed in 0.14s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.657,
+                    "timed_out": false,
+                    "test_artifact_sha256": "3f1bef1e9210a63a681df992ad974f4e1a0012dbe23b766b00d5c74d29e4bebc",
+                    "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+                },
+                "bug_detected": true,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_detected"
+            },
             {
                 "test_id": "candidate_001",
                 "test_artifact_sha256": "bf9bd968d98ecdf578095caa48ad8da2de0823e52e6a88fc6d6801190adb02e2",
@@ -301,18 +325,18 @@
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.906,
+                    "duration_seconds": 0.5,
                     "timed_out": false,
                     "test_artifact_sha256": "bf9bd968d98ecdf578095caa48ad8da2de0823e52e6a88fc6d6801190adb02e2",
-                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed, 1 passed in 0.07s\n"
+                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed, 1 passed in 0.06s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.641,
+                    "duration_seconds": 0.656,
                     "timed_out": false,
                     "test_artifact_sha256": "bf9bd968d98ecdf578095caa48ad8da2de0823e52e6a88fc6d6801190adb02e2",
-                    "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+                    "output": "..                                                                       [100%]\n2 passed in 0.01s\n"
                 },
                 "bug_detected": true,
                 "oracle_status": "pending_human_review",
