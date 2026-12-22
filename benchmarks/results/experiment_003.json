@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_003",
-    "timestamp_utc": "2026-12-22T17:43:46.012291+00:00",
+    "timestamp_utc": "2026-12-22T17:51:34.022451+00:00",
     "metadata": {
         "experiment_id": "experiment_003",
-        "timestamp_utc": "2026-12-22T17:43:46.012291+00:00"
+        "timestamp_utc": "2026-12-22T17:51:34.022451+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-003",
@@ -165,18 +165,18 @@
         "passed": 1,
         "failed": 0,
         "timed_out": 0,
-        "total_duration_seconds": 0.781,
-        "average_duration_seconds": 0.781,
+        "total_duration_seconds": 0.657,
+        "average_duration_seconds": 0.657,
         "results": [
             {
                 "test_id": "candidate_001",
                 "function": "is_eligible",
                 "status": "passed",
-                "duration_seconds": 0.781,
+                "duration_seconds": 0.657,
                 "timed_out": false,
                 "exit_code": 0,
                 "test_artifact_sha256": "a69702d07a0289d9e1e5239ff4bfc208843f42eb136792cf6f2ced1f94f74444",
-                "output": ".                                                                        [100%]\n1 passed in 0.03s\n"
+                "output": ".                                                                        [100%]\n1 passed in 0.02s\n"
             }
         ],
         "status": "passed"
@@ -193,15 +193,15 @@
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.671,
+                    "duration_seconds": 0.907,
                     "timed_out": false,
                     "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
-                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 2 passed in 0.09s\n"
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 2 passed in 0.06s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.547,
+                    "duration_seconds": 0.609,
                     "timed_out": false,
                     "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
                     "output": "...                                                                      [100%]\n3 passed in 0.02s\n"

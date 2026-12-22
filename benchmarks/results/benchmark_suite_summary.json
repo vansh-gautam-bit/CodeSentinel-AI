@@ -1,0 +1,51 @@
+{
+    "suite_id": "codesentinel_multi_benchmark_evaluation",
+    "timestamp_utc": "2026-12-22T17:51:34.024470+00:00",
+    "metrics": {
+        "benchmarks_discovered": 3,
+        "benchmarks_evaluated": 3,
+        "bugs_detected": 3,
+        "bugs_not_detected": 0,
+        "detection_rate": 1.0,
+        "integrity_verified": 3,
+        "integrity_rate": 1.0
+    },
+    "results": [
+        {
+            "benchmark": "001_budget_boundary",
+            "experiment_id": "experiment_001",
+            "bug_detection_status": "bug_detected",
+            "detected_count": 1,
+            "evaluated_count": 1,
+            "integrity_status": "verified",
+            "execution_status": "passed",
+            "report_path": "benchmarks\\results\\experiment_001.json"
+        },
+        {
+            "benchmark": "002_budget_overflow",
+            "experiment_id": "experiment_002",
+            "bug_detection_status": "bug_detected",
+            "detected_count": 1,
+            "evaluated_count": 1,
+            "integrity_status": "verified",
+            "execution_status": "passed",
+            "report_path": "benchmarks\\results\\experiment_002.json"
+        },
+        {
+            "benchmark": "003_age_eligibility",
+            "experiment_id": "experiment_003",
+            "bug_detection_status": "bug_detected",
+            "detected_count": 1,
+            "evaluated_count": 1,
+            "integrity_status": "verified",
+            "execution_status": "passed",
+            "report_path": "benchmarks\\results\\experiment_003.json"
+        }
+    ],
+    "limitations": [
+        "Synthetic benchmark results only.",
+        "Human oracle review remains pending.",
+        "False-positive and false-negative rates require independently adjudicated labels.",
+        "Results do not establish general-purpose detection accuracy."
+    ]
+}
