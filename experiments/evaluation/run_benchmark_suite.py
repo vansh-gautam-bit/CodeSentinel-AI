@@ -1,15 +1,11 @@
-
 import json
 import re
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 
-from app.orchestration.pipeline_orchestrator import run_repository_pipeline
+from app.orchestration.pipeline_orchestrator import run_repository_pipeline  # noqa: E402
 
 
 def run_benchmark_suite() -> dict:
