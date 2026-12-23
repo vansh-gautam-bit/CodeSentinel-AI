@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_001",
-    "timestamp_utc": "2026-12-23T06:11:18.127996+00:00",
+    "timestamp_utc": "2026-12-23T14:12:42.937783+00:00",
     "metadata": {
         "experiment_id": "experiment_001",
-        "timestamp_utc": "2026-12-23T06:11:18.127996+00:00"
+        "timestamp_utc": "2026-12-23T14:12:42.937783+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-001",
@@ -279,79 +279,286 @@
         "passed": 1,
         "failed": 0,
         "timed_out": 0,
-        "total_duration_seconds": 0.5,
-        "average_duration_seconds": 0.5,
+        "total_duration_seconds": 0.734,
+        "average_duration_seconds": 0.734,
         "results": [
             {
                 "test_id": "candidate_001",
                 "function": "is_within_budget",
                 "status": "passed",
-                "duration_seconds": 0.5,
+                "duration_seconds": 0.734,
                 "timed_out": false,
                 "exit_code": 0,
-                "test_artifact_sha256": "f54ae81faca5a0e9c7298ddb79085a741d6141c4a0a7fc6c83b0bf96467acfab",
-                "output": "..                                                                       [100%]\n2 passed in 0.01s\n"
+                "test_artifact_sha256": "f3cd789580b7e717abfaae7fe588bf3c1bb29e45d20f5b802c14d7d5101d2fd3",
+                "output": "..                                                                       [100%]\n2 passed in 0.14s\n"
             }
         ],
         "status": "passed"
     },
     "bug_detection": {
         "status": "bug_detected",
-        "detected_count": 2,
-        "evaluated_count": 2,
-        "original_artifact_bug_detected": true,
-        "generated_candidate_bug_detected": true,
+        "evaluation_status": "bug_detected",
+        "bug_detected": true,
         "detection_source": "original_tests",
-        "results": [
-            {
-                "test_id": "original_artifact",
-                "test_artifact_sha256": "3f1bef1e9210a63a681df992ad974f4e1a0012dbe23b766b00d5c74d29e4bebc",
+        "original_artifact_bug_detected": true,
+        "generated_candidate_bug_detected": false,
+        "combined_artifact_bug_detected": true,
+        "detected_count": 1,
+        "unique_defects_detected": 1,
+        "evaluated_count": 3,
+        "inconclusive_count": 0,
+        "comparisons": {
+            "existing_tests": {
+                "test_artifact_sha256": "c1a96694a619557cf19e8e9f34bb92bb77d7c1808e4107ba98271fe10f529f78",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.672,
+                    "duration_seconds": 0.812,
                     "timed_out": false,
-                    "test_artifact_sha256": "3f1bef1e9210a63a681df992ad974f4e1a0012dbe23b766b00d5c74d29e4bebc",
-                    "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed in 0.06s\n"
+                    "test_artifact_sha256": "c1a96694a619557cf19e8e9f34bb92bb77d7c1808e4107ba98271fe10f529f78",
+                    "test_count": 1,
+                    "passed_count": 0,
+                    "failed_count": 1,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_expense_equal_to_budget",
+                            "name": "test_expense_equal_to_budget",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert False is True\n +  where False = is_within_budget(100, 100)\ndef test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError"
+                        }
+                    ],
+                    "output": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed in 0.12s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
+                    "duration_seconds": 0.532,
+                    "timed_out": false,
+                    "test_artifact_sha256": "c1a96694a619557cf19e8e9f34bb92bb77d7c1808e4107ba98271fe10f529f78",
+                    "test_count": 1,
+                    "passed_count": 1,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_expense_equal_to_budget",
+                            "name": "test_expense_equal_to_budget",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": ".                                                                        [100%]\n1 passed in 0.06s\n"
+                },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_expense_equal_to_budget",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert False is True\n +  where False = is_within_budget(100, 100)\ndef test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError",
+                        "fixed_details": ""
+                    }
+                ],
+                "bug_detected": true,
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
+            },
+            "generated_tests": {
+                "test_artifact_sha256": "f3cd789580b7e717abfaae7fe588bf3c1bb29e45d20f5b802c14d7d5101d2fd3",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "passed",
+                    "exit_code": 0,
                     "duration_seconds": 0.578,
                     "timed_out": false,
-                    "test_artifact_sha256": "3f1bef1e9210a63a681df992ad974f4e1a0012dbe23b766b00d5c74d29e4bebc",
-                    "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+                    "test_artifact_sha256": "f3cd789580b7e717abfaae7fe588bf3c1bb29e45d20f5b802c14d7d5101d2fd3",
+                    "test_count": 2,
+                    "passed_count": 2,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_2",
+                            "name": "test_generated_candidate_2",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "..                                                                       [100%]\n2 passed in 0.08s\n"
                 },
-                "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.718,
+                    "timed_out": false,
+                    "test_artifact_sha256": "f3cd789580b7e717abfaae7fe588bf3c1bb29e45d20f5b802c14d7d5101d2fd3",
+                    "test_count": 2,
+                    "passed_count": 2,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_2",
+                            "name": "test_generated_candidate_2",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "..                                                                       [100%]\n2 passed in 0.08s\n"
+                },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_generated_candidate_1",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_generated_candidate_2",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
+                "bug_detected": false,
+                "evaluation_status": "bug_not_detected",
+                "oracle_status": "pending_human_review"
             },
-            {
-                "test_id": "candidate_001",
-                "test_artifact_sha256": "f5a51f0b3ed4118bf6bfe5983631795088c67b03683af321ebb8b66fcf077795",
+            "combined_tests": {
+                "test_artifact_sha256": "869bbd4f78edebe082ccdf7ae25f0cca6d3946678901b9de18b03d80a48afa1b",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
                     "duration_seconds": 0.609,
                     "timed_out": false,
-                    "test_artifact_sha256": "f5a51f0b3ed4118bf6bfe5983631795088c67b03683af321ebb8b66fcf077795",
-                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed, 2 passed in 0.07s\n"
+                    "test_artifact_sha256": "869bbd4f78edebe082ccdf7ae25f0cca6d3946678901b9de18b03d80a48afa1b",
+                    "test_count": 3,
+                    "passed_count": 2,
+                    "failed_count": 1,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_expense_equal_to_budget",
+                            "name": "test_expense_equal_to_budget",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert False is True\n +  where False = is_within_budget(100, 100)\ndef test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError"
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_2",
+                            "name": "test_generated_candidate_2",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________________ test_expense_equal_to_budget _________________________\n\n    def test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_equal_to_budget - assert False is True\n1 failed, 2 passed in 0.11s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.516,
+                    "duration_seconds": 0.61,
                     "timed_out": false,
-                    "test_artifact_sha256": "f5a51f0b3ed4118bf6bfe5983631795088c67b03683af321ebb8b66fcf077795",
-                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                    "test_artifact_sha256": "869bbd4f78edebe082ccdf7ae25f0cca6d3946678901b9de18b03d80a48afa1b",
+                    "test_count": 3,
+                    "passed_count": 3,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_expense_equal_to_budget",
+                            "name": "test_expense_equal_to_budget",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_2",
+                            "name": "test_generated_candidate_2",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "...                                                                      [100%]\n3 passed in 0.07s\n"
                 },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_expense_equal_to_budget",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert False is True\n +  where False = is_within_budget(100, 100)\ndef test_expense_equal_to_budget():\n        \"\"\"An expense equal to the budget must be accepted.\n        \"\"\"\n>       assert is_within_budget(100, 100) is True\nE       assert False is True\nE        +  where False = is_within_budget(100, 100)\n\ntest_generated.py:9: AssertionError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_generated_candidate_1",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_generated_candidate_2",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
                 "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
             }
-        ],
+        },
+        "test_artifact_unchanged": true,
         "oracle_status": "pending_human_review"
     },
     "integrity": {

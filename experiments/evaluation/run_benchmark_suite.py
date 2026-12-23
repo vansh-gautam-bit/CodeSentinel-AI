@@ -1,12 +1,92 @@
-
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Ensure the project root is available for app package imports.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from app.orchestration.pipeline_orchestrator import run_repository_pipeline  # noqa: E402
+
+
+def calculate_suite_metrics(
+    results: list[dict],
+    benchmarks_discovered: int,
+) -> dict:
+    """Calculate aggregate benchmark detection and integrity metrics."""
+
+    evaluated = [
+        item for item in results
+        if item.get("evaluated_count", 0) > 0
+    ]
+
+    detected_items = [
+        item for item in evaluated
+        if item.get("bug_detection_status") == "bug_detected"
+    ]
+
+    inconclusive_items = [
+        item for item in evaluated
+        if item.get("bug_detection_status") == "inconclusive"
+    ]
+
+    missed_items = [
+        item for item in evaluated
+        if item.get("bug_detection_status") in {
+            "not_detected",
+            "bug_not_detected",
+        }
+    ]
+
+    original_detections = sum(
+        item.get("detection_source") == "original_tests"
+        for item in detected_items
+    )
+
+    generated_detections = sum(
+        item.get("detection_source") == "generated_tests"
+        for item in detected_items
+    )
+
+    combined_detections = sum(
+        item.get("detection_source") == "combined_tests"
+        for item in detected_items
+    )
+
+    integrity_verified = sum(
+        item.get("integrity_status") == "verified"
+        for item in evaluated
+    )
+
+    total = len(evaluated)
+    detected = len(detected_items)
+    missed = len(missed_items)
+    inconclusive = len(inconclusive_items)
+    conclusive = total - inconclusive
+
+    return {
+        "benchmarks_discovered": benchmarks_discovered,
+        "benchmarks_evaluated": total,
+        "benchmarks_conclusive": conclusive,
+        "benchmarks_inconclusive": inconclusive,
+        "bugs_detected": detected,
+        "bugs_not_detected": missed,
+        "detection_rate": (
+            round(detected / conclusive, 4) if conclusive else None
+        ),
+        "original_test_detections": original_detections,
+        "incremental_generated_test_detections": generated_detections,
+        "combined_test_detections": combined_detections,
+        "missed_bugs": missed,
+        "integrity_verified": integrity_verified,
+        "integrity_rate": (
+            round(integrity_verified / total, 4) if total else None
+        ),
+    }
 
 
 def run_benchmark_suite() -> dict:
@@ -85,69 +165,26 @@ def run_benchmark_suite() -> dict:
 
         results.append(item)
 
-    evaluated = [
-        item for item in results
-        if item.get("evaluated_count", 0) > 0
-    ]
-
-    detected = sum(
-        item["bug_detection_status"] == "bug_detected"
-        for item in evaluated
+    metrics = calculate_suite_metrics(
+        results=results,
+        benchmarks_discovered=len(benchmark_dirs),
     )
-
-    integrity_verified = sum(
-        item["integrity_status"] == "verified"
-        for item in evaluated
-    )
-
-    original_test_detections = sum(
-        item.get("detection_source") == "original_tests"
-        for item in evaluated
-    )
-
-    generated_test_detections = sum(
-        item.get("detection_source") == "generated_tests"
-        for item in evaluated
-    )
-
-    missed_bugs = sum(
-        item.get("detection_source") == "not_detected"
-        for item in evaluated
-    )
-
-    total = len(evaluated)
 
     summary = {
         "suite_id": "codesentinel_multi_benchmark_evaluation",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "metrics": {
-            "benchmarks_discovered": len(benchmark_dirs),
-            "benchmarks_evaluated": total,
-            "bugs_detected": detected,
-            "bugs_not_detected": missed_bugs,
-            "detection_rate": (
-                round(detected / total, 4) if total else None
-            ),
-            "original_test_detections": original_test_detections,
-            "incremental_generated_test_detections": (
-                generated_test_detections
-            ),
-            "missed_bugs": missed_bugs,
-            "integrity_verified": integrity_verified,
-            "integrity_rate": (
-                round(integrity_verified / total, 4) if total else None
-            ),
-        },
+        "metrics": metrics,
         "results": results,
         "limitations": [
             "Synthetic benchmark results only.",
             "Human oracle review remains pending.",
-            "Generated-test attribution is incremental: a generated "
-            "candidate receives credit only when the original artifact "
-            "did not detect the bug.",
-            "Candidate evaluations combine original tests with generated "
-            "tests; they do not establish standalone generated-test "
-            "detection.",
+            "Generated-test attribution is incremental: generated "
+            "tests receive credit only when original tests did not "
+            "detect the defect.",
+            "Original, generated, and combined test comparisons are "
+            "reported separately.",
+            "Inconclusive evaluations are excluded from the conclusive "
+            "detection-rate denominator.",
             "False-positive and false-negative rates require "
             "independently adjudicated labels.",
             "Results do not establish general-purpose detection accuracy.",
@@ -162,13 +199,19 @@ def run_benchmark_suite() -> dict:
     )
 
     print("\n========== EVALUATION SUMMARY ==========")
-    print(f"Benchmarks evaluated: {total}")
-    print(f"Bugs detected: {detected}")
-    print(f"Detection rate: {summary['metrics']['detection_rate']}")
-    print(f"Original-test detections: {original_test_detections}")
-    print(f"Incremental generated-test detections: {generated_test_detections}")
-    print(f"Missed bugs: {missed_bugs}")
-    print(f"Integrity verified: {integrity_verified}")
+    print(f"Benchmarks evaluated: {metrics['benchmarks_evaluated']}")
+    print(f"Conclusive evaluations: {metrics['benchmarks_conclusive']}")
+    print(f"Inconclusive evaluations: {metrics['benchmarks_inconclusive']}")
+    print(f"Bugs detected: {metrics['bugs_detected']}")
+    print(f"Detection rate: {metrics['detection_rate']}")
+    print(f"Original-test detections: {metrics['original_test_detections']}")
+    print(
+        "Incremental generated-test detections: "
+        f"{metrics['incremental_generated_test_detections']}"
+    )
+    print(f"Combined-test detections: {metrics['combined_test_detections']}")
+    print(f"Missed bugs: {metrics['missed_bugs']}")
+    print(f"Integrity verified: {metrics['integrity_verified']}")
     print(f"Summary saved: {summary_path}")
 
     return summary
@@ -176,61 +219,3 @@ def run_benchmark_suite() -> dict:
 
 if __name__ == "__main__":
     run_benchmark_suite()
-
-
-def calculate_suite_metrics(
-    results: list[dict],
-    benchmarks_discovered: int,
-) -> dict:
-    """Calculate aggregate benchmark detection and integrity metrics."""
-
-    evaluated = [
-        item for item in results
-        if item.get("evaluated_count", 0) > 0
-    ]
-
-    detected = sum(
-        item["bug_detection_status"] == "bug_detected"
-        for item in evaluated
-    )
-
-    original_test_detections = sum(
-        item.get("detection_source") == "original_tests"
-        for item in evaluated
-    )
-
-    generated_test_detections = sum(
-        item.get("detection_source") == "generated_tests"
-        for item in evaluated
-    )
-
-    missed_bugs = sum(
-        item.get("detection_source") == "not_detected"
-        for item in evaluated
-    )
-
-    integrity_verified = sum(
-        item.get("integrity_status") == "verified"
-        for item in evaluated
-    )
-
-    total = len(evaluated)
-
-    return {
-        "benchmarks_discovered": benchmarks_discovered,
-        "benchmarks_evaluated": total,
-        "bugs_detected": detected,
-        "bugs_not_detected": total - detected,
-        "detection_rate": (
-            round(detected / total, 4) if total else None
-        ),
-        "original_test_detections": original_test_detections,
-        "incremental_generated_test_detections": (
-            generated_test_detections
-        ),
-        "missed_bugs": missed_bugs,
-        "integrity_verified": integrity_verified,
-        "integrity_rate": (
-            round(integrity_verified / total, 4) if total else None
-        ),
-    }

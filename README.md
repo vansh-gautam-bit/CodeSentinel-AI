@@ -94,15 +94,19 @@ Each benchmark provides:
 - A corrected implementation.
 - An existing test artifact.
 
-The evaluation executes the original test artifact against both implementations.
+The evaluator performs three separate comparisons:
 
-Generated candidate tests are evaluated separately, with the original tests included in each combined candidate artifact.
+1. **Existing tests:** Executes the original test artifact against buggy and fixed implementations.
+2. **Generated-only tests:** Executes generated candidate tests independently against both implementations.
+3. **Combined tests:** Executes the original and generated tests together against both implementations.
 
-A bug is classified as detected when:
+A defect signal is recorded when:
 
-1. The buggy implementation fails.
-2. The fixed implementation passes.
+1. The same test case fails with an assertion failure against the buggy implementation.
+2. The corresponding test case passes against the fixed implementation.
 3. The exact same test artifact is used in both evaluations.
+
+Import errors, collection errors, execution errors, and timeouts are treated as inconclusive rather than successful defect detections.
 
 ### Test-artifact integrity
 
@@ -112,15 +116,19 @@ This helps prevent differences in test content from affecting the comparison.
 
 ### Detection attribution
 
-The benchmark suite distinguishes:
+The evaluator distinguishes:
 
-- `original_tests`: The original test artifact detected the bug.
-- `generated_tests`: The original artifact did not detect the bug, but a combined original-plus-generated candidate artifact did.
-- `not_detected`: Neither evaluation detected the bug.
+- `original_tests`: Existing tests detect the defect.
+- `generated_tests`: Generated-only tests detect the defect when existing tests do not.
+- `combined_tests`: The combined artifact detects the defect when neither individual comparison establishes detection.
+- `not_detected`: No comparison establishes a defect signal.
 
-Generated-test attribution is incremental. It does not establish that generated tests independently detect the bug without the original tests.
+Each benchmark represents one defect target. Detection counts therefore represent unique detected defects rather than the number of successful comparison groups.
+
+Generated-test attribution is incremental. It does not establish general-purpose generated-test effectiveness.
 
 Human review of expected behavior remains necessary.
+
 
 ## 5. Repository Structure
 
@@ -244,8 +252,10 @@ python experiments/evaluation/run_same_test.py
 
 ### Run the complete synthetic benchmark suite
 
-```bash
-python -m experiments.evaluation.run_benchmark_suite
+**Windows PowerShell / project root:**
+
+```powershell
+python experiments/evaluation/run_benchmark_suite.py
 ```
 
 The benchmark suite executes every discovered benchmark and produces individual experiment reports alongside an aggregate summary.

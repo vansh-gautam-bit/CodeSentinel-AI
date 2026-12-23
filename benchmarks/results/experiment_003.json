@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_003",
-    "timestamp_utc": "2026-12-23T06:11:25.912396+00:00",
+    "timestamp_utc": "2026-12-23T14:12:52.636112+00:00",
     "metadata": {
         "experiment_id": "experiment_003",
-        "timestamp_utc": "2026-12-23T06:11:25.912396+00:00"
+        "timestamp_utc": "2026-12-23T14:12:52.636112+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-003",
@@ -181,69 +181,276 @@
                 "duration_seconds": 0.516,
                 "timed_out": false,
                 "exit_code": 0,
-                "test_artifact_sha256": "7f9169feebdc1acb919ef21a84744abec2473dc15b4dd32cc5613ebc29428263",
-                "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+                "test_artifact_sha256": "7d2098b8aab6e42800912f79050a71e84eb557703a1b35d7955be204b8d1d56e",
+                "output": ".                                                                        [100%]\n1 passed in 0.06s\n"
             }
         ],
         "status": "passed"
     },
     "bug_detection": {
         "status": "bug_detected",
-        "detected_count": 2,
-        "evaluated_count": 2,
-        "original_artifact_bug_detected": true,
-        "generated_candidate_bug_detected": true,
+        "evaluation_status": "bug_detected",
+        "bug_detected": true,
         "detection_source": "original_tests",
-        "results": [
-            {
-                "test_id": "original_artifact",
-                "test_artifact_sha256": "9180198b3f2c35421d1f7addad6ba85c64f4d66bd0923400db405393613eb156",
+        "original_artifact_bug_detected": true,
+        "generated_candidate_bug_detected": false,
+        "combined_artifact_bug_detected": true,
+        "detected_count": 1,
+        "unique_defects_detected": 1,
+        "evaluated_count": 3,
+        "inconclusive_count": 0,
+        "comparisons": {
+            "existing_tests": {
+                "test_artifact_sha256": "3f7e39edd3077e64d2350672c4fbd21631450b44ff97abcc44c8a927907c36ad",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.547,
+                    "duration_seconds": 0.719,
                     "timed_out": false,
-                    "test_artifact_sha256": "9180198b3f2c35421d1f7addad6ba85c64f4d66bd0923400db405393613eb156",
-                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 1 passed in 0.06s\n"
+                    "test_artifact_sha256": "3f7e39edd3077e64d2350672c4fbd21631450b44ff97abcc44c8a927907c36ad",
+                    "test_count": 2,
+                    "passed_count": 1,
+                    "failed_count": 1,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_below_minimum_age",
+                            "name": "test_below_minimum_age",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert True is False\n +  where True = is_eligible(17, 18)\ndef test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError"
+                        },
+                        {
+                            "test_id": "test_generated::test_equal_to_minimum_age",
+                            "name": "test_equal_to_minimum_age",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 1 passed in 0.12s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.5,
+                    "duration_seconds": 0.64,
                     "timed_out": false,
-                    "test_artifact_sha256": "9180198b3f2c35421d1f7addad6ba85c64f4d66bd0923400db405393613eb156",
-                    "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+                    "test_artifact_sha256": "3f7e39edd3077e64d2350672c4fbd21631450b44ff97abcc44c8a927907c36ad",
+                    "test_count": 2,
+                    "passed_count": 2,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_below_minimum_age",
+                            "name": "test_below_minimum_age",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_equal_to_minimum_age",
+                            "name": "test_equal_to_minimum_age",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "..                                                                       [100%]\n2 passed in 0.07s\n"
                 },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_below_minimum_age",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert True is False\n +  where True = is_eligible(17, 18)\ndef test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_equal_to_minimum_age",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
                 "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
             },
-            {
-                "test_id": "candidate_001",
-                "test_artifact_sha256": "e15cd8eedbcac33c45821110e62230b0e9775b47eea6d0362d34c2141a0f9025",
+            "generated_tests": {
+                "test_artifact_sha256": "7d2098b8aab6e42800912f79050a71e84eb557703a1b35d7955be204b8d1d56e",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.563,
+                    "timed_out": false,
+                    "test_artifact_sha256": "7d2098b8aab6e42800912f79050a71e84eb557703a1b35d7955be204b8d1d56e",
+                    "test_count": 1,
+                    "passed_count": 1,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": ".                                                                        [100%]\n1 passed in 0.06s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.625,
+                    "timed_out": false,
+                    "test_artifact_sha256": "7d2098b8aab6e42800912f79050a71e84eb557703a1b35d7955be204b8d1d56e",
+                    "test_count": 1,
+                    "passed_count": 1,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": ".                                                                        [100%]\n1 passed in 0.06s\n"
+                },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_generated_candidate_1",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
+                "bug_detected": false,
+                "evaluation_status": "bug_not_detected",
+                "oracle_status": "pending_human_review"
+            },
+            "combined_tests": {
+                "test_artifact_sha256": "a5fd131ca90abd621ca9b594032c15f0647bacaa40b997b829c47b87d4e89644",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 1.125,
+                    "duration_seconds": 0.672,
                     "timed_out": false,
-                    "test_artifact_sha256": "e15cd8eedbcac33c45821110e62230b0e9775b47eea6d0362d34c2141a0f9025",
+                    "test_artifact_sha256": "a5fd131ca90abd621ca9b594032c15f0647bacaa40b997b829c47b87d4e89644",
+                    "test_count": 3,
+                    "passed_count": 2,
+                    "failed_count": 1,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_below_minimum_age",
+                            "name": "test_below_minimum_age",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert True is False\n +  where True = is_eligible(17, 18)\ndef test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError"
+                        },
+                        {
+                            "test_id": "test_generated::test_equal_to_minimum_age",
+                            "name": "test_equal_to_minimum_age",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
                     "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 2 passed in 0.13s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 1.234,
+                    "duration_seconds": 0.578,
                     "timed_out": false,
-                    "test_artifact_sha256": "e15cd8eedbcac33c45821110e62230b0e9775b47eea6d0362d34c2141a0f9025",
-                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                    "test_artifact_sha256": "a5fd131ca90abd621ca9b594032c15f0647bacaa40b997b829c47b87d4e89644",
+                    "test_count": 3,
+                    "passed_count": 3,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_below_minimum_age",
+                            "name": "test_below_minimum_age",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_equal_to_minimum_age",
+                            "name": "test_equal_to_minimum_age",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_generated_candidate_1",
+                            "name": "test_generated_candidate_1",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "...                                                                      [100%]\n3 passed in 0.07s\n"
                 },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_below_minimum_age",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert True is False\n +  where True = is_eligible(17, 18)\ndef test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_equal_to_minimum_age",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_generated_candidate_1",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
                 "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
             }
-        ],
+        },
+        "test_artifact_unchanged": true,
         "oracle_status": "pending_human_review"
     },
     "integrity": {

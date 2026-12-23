@@ -1,10 +1,14 @@
-[project]
 
+[project]
 name = "codesentinel-ai"
 version = "0.1.0"
 description = "Intent-aware framework for automated bug detection and test generation"
 requires-python = ">=3.11,<3.14"
-dependencies = []
+dependencies = [
+    "python-dotenv",
+    "pydantic",
+    "pydantic-settings",
+]
 
 [project.optional-dependencies]
 dev = [

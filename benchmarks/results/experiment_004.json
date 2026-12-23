@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_004",
-    "timestamp_utc": "2026-12-23T06:11:27.628175+00:00",
+    "timestamp_utc": "2026-12-23T14:12:54.237657+00:00",
     "metadata": {
         "experiment_id": "experiment_004",
-        "timestamp_utc": "2026-12-23T06:11:27.628175+00:00"
+        "timestamp_utc": "2026-12-23T14:12:54.237657+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-004",
@@ -206,37 +206,126 @@
     },
     "bug_detection": {
         "status": "bug_detected",
-        "detected_count": 1,
-        "evaluated_count": 1,
+        "evaluation_status": "bug_detected",
+        "bug_detected": true,
+        "detection_source": "original_tests",
         "original_artifact_bug_detected": true,
         "generated_candidate_bug_detected": false,
-        "detection_source": "original_tests",
-        "results": [
-            {
-                "test_id": "original_artifact",
-                "test_artifact_sha256": "c7f81c4507148c70868d9dc1bf72eafc097e3420319677e82c4b91e174166f18",
+        "combined_artifact_bug_detected": false,
+        "detected_count": 1,
+        "unique_defects_detected": 1,
+        "evaluated_count": 1,
+        "inconclusive_count": 0,
+        "comparisons": {
+            "existing_tests": {
+                "test_artifact_sha256": "155bf9ee52c97549096e1fd9a7ffd632677830d46cfd9a6ad96a501fd92fa94c",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.656,
+                    "duration_seconds": 0.563,
                     "timed_out": false,
-                    "test_artifact_sha256": "c7f81c4507148c70868d9dc1bf72eafc097e3420319677e82c4b91e174166f18",
-                    "output": "FF.                                                                      [100%]\n================================== FAILURES ===================================\n____________________________ test_admin_has_access ____________________________\n\n    def test_admin_has_access():\n>       assert has_access(True, False) is True\nE       assert False is True\nE        +  where False = has_access(True, False)\n\ntest_generated.py:8: AssertionError\n____________________________ test_owner_has_access ____________________________\n\n    def test_owner_has_access():\n>       assert has_access(False, True) is True\nE       assert False is True\nE        +  where False = has_access(False, True)\n\ntest_generated.py:12: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_admin_has_access - assert False is True\nFAILED test_generated.py::test_owner_has_access - assert False is True\n2 failed, 1 passed in 0.06s\n"
+                    "test_artifact_sha256": "155bf9ee52c97549096e1fd9a7ffd632677830d46cfd9a6ad96a501fd92fa94c",
+                    "test_count": 3,
+                    "passed_count": 1,
+                    "failed_count": 2,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_admin_has_access",
+                            "name": "test_admin_has_access",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert False is True\n +  where False = has_access(True, False)\ndef test_admin_has_access():\n>       assert has_access(True, False) is True\nE       assert False is True\nE        +  where False = has_access(True, False)\n\ntest_generated.py:8: AssertionError"
+                        },
+                        {
+                            "test_id": "test_generated::test_owner_has_access",
+                            "name": "test_owner_has_access",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert False is True\n +  where False = has_access(False, True)\ndef test_owner_has_access():\n>       assert has_access(False, True) is True\nE       assert False is True\nE        +  where False = has_access(False, True)\n\ntest_generated.py:12: AssertionError"
+                        },
+                        {
+                            "test_id": "test_generated::test_regular_user_has_no_access",
+                            "name": "test_regular_user_has_no_access",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "FF.                                                                      [100%]\n================================== FAILURES ===================================\n____________________________ test_admin_has_access ____________________________\n\n    def test_admin_has_access():\n>       assert has_access(True, False) is True\nE       assert False is True\nE        +  where False = has_access(True, False)\n\ntest_generated.py:8: AssertionError\n____________________________ test_owner_has_access ____________________________\n\n    def test_owner_has_access():\n>       assert has_access(False, True) is True\nE       assert False is True\nE        +  where False = has_access(False, True)\n\ntest_generated.py:12: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_admin_has_access - assert False is True\nFAILED test_generated.py::test_owner_has_access - assert False is True\n2 failed, 1 passed in 0.12s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.578,
+                    "duration_seconds": 0.64,
                     "timed_out": false,
-                    "test_artifact_sha256": "c7f81c4507148c70868d9dc1bf72eafc097e3420319677e82c4b91e174166f18",
-                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                    "test_artifact_sha256": "155bf9ee52c97549096e1fd9a7ffd632677830d46cfd9a6ad96a501fd92fa94c",
+                    "test_count": 3,
+                    "passed_count": 3,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_admin_has_access",
+                            "name": "test_admin_has_access",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_owner_has_access",
+                            "name": "test_owner_has_access",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_regular_user_has_no_access",
+                            "name": "test_regular_user_has_no_access",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "...                                                                      [100%]\n3 passed in 0.06s\n"
                 },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_admin_has_access",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert False is True\n +  where False = has_access(True, False)\ndef test_admin_has_access():\n>       assert has_access(True, False) is True\nE       assert False is True\nE        +  where False = has_access(True, False)\n\ntest_generated.py:8: AssertionError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_owner_has_access",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert False is True\n +  where False = has_access(False, True)\ndef test_owner_has_access():\n>       assert has_access(False, True) is True\nE       assert False is True\nE        +  where False = has_access(False, True)\n\ntest_generated.py:12: AssertionError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_regular_user_has_no_access",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
                 "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
-            }
-        ],
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
+            },
+            "generated_tests": null,
+            "combined_tests": null
+        },
+        "test_artifact_unchanged": true,
         "oracle_status": "pending_human_review"
     },
     "integrity": {

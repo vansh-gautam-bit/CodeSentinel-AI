@@ -1,9 +1,62 @@
+
 import hashlib
 import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
+def _read_test_results(xml_path: Path) -> list[dict]:
+    """Read individual pytest outcomes from JUnit XML."""
+
+    if not xml_path.is_file():
+        return []
+
+    try:
+        root = ET.parse(xml_path).getroot()
+    except ET.ParseError:
+        return []
+
+    test_cases = []
+
+    for case in root.iter("testcase"):
+        failure = case.find("failure")
+        error = case.find("error")
+        skipped = case.find("skipped")
+
+        if failure is not None:
+            status = "assertion_failure"
+            details = failure.get("message", "") + "\n" + (
+                failure.text or ""
+            )
+        elif error is not None:
+            status = "execution_error"
+            details = error.get("message", "") + "\n" + (
+                error.text or ""
+            )
+        elif skipped is not None:
+            status = "skipped"
+            details = skipped.get("message", "") + "\n" + (
+                skipped.text or ""
+            )
+        else:
+            status = "passed"
+            details = ""
+
+        classname = case.get("classname", "")
+        name = case.get("name", "")
+
+        test_cases.append({
+            "test_id": f"{classname}::{name}",
+            "name": name,
+            "classname": classname,
+            "status": status,
+            "details": details.strip(),
+        })
+
+    return test_cases
 
 
 def run_candidate_tests(
@@ -12,13 +65,9 @@ def run_candidate_tests(
     timeout_seconds: int = 15,
 ) -> dict:
     """
-    Execute generated pytest code against a copied implementation.
+    Execute pytest code against a copied implementation.
 
-    Uses a temporary working directory and a subprocess timeout.
-
-    IMPORTANT:
-    This provides temporary-directory isolation, not a secure
-    sandbox for untrusted code.
+    Temporary-directory isolation is not a secure sandbox.
     """
 
     implementation_path = Path(implementation_file).resolve()
@@ -41,6 +90,7 @@ def run_candidate_tests(
         target_path.write_bytes(implementation_path.read_bytes())
 
         test_path = workdir / "test_generated.py"
+        xml_path = workdir / "pytest_results.xml"
 
         test_content = (
             "from target import *\n\n"
@@ -50,11 +100,11 @@ def run_candidate_tests(
         test_path.write_text(
             test_content,
             encoding="utf-8",
+            newline="",
         )
 
-        written_test_content = test_path.read_bytes()
         test_artifact_sha256 = hashlib.sha256(
-            written_test_content
+            test_path.read_bytes()
         ).hexdigest()
 
         start_time = time.monotonic()
@@ -67,6 +117,7 @@ def run_candidate_tests(
                     "-m",
                     "pytest",
                     "-q",
+                    f"--junitxml={xml_path}",
                     str(test_path),
                 ],
                 cwd=workdir,
@@ -77,16 +128,38 @@ def run_candidate_tests(
 
             duration = time.monotonic() - start_time
             output = process.stdout + process.stderr
+            test_cases = _read_test_results(xml_path)
 
-            if process.returncode == 0:
-                status = "passed"
-            elif "AssertionError" in output:
+            failures = sum(
+                case["status"] == "assertion_failure"
+                for case in test_cases
+            )
+            errors = sum(
+                case["status"] == "execution_error"
+                for case in test_cases
+            )
+            skipped = sum(
+                case["status"] == "skipped"
+                for case in test_cases
+            )
+            passed = sum(
+                case["status"] == "passed"
+                for case in test_cases
+            )
+
+            if errors:
+                status = "execution_error"
+            elif failures:
                 status = "assertion_failure"
+            elif skipped and not passed:
+                status = "skipped"
+            elif process.returncode == 0 and test_cases:
+                status = "passed"
             elif (
-                "ImportError" in output
-                or "ModuleNotFoundError" in output
+                "ERROR collecting" in output
+                or "no tests ran" in output
             ):
-                status = "import_error"
+                status = "collection_error"
             else:
                 status = "execution_error"
 
@@ -96,11 +169,25 @@ def run_candidate_tests(
                 "duration_seconds": round(duration, 4),
                 "timed_out": False,
                 "test_artifact_sha256": test_artifact_sha256,
+                "test_count": len(test_cases),
+                "passed_count": passed,
+                "failed_count": failures,
+                "error_count": errors,
+                "skipped_count": skipped,
+                "test_cases": test_cases,
                 "output": output,
             }
 
         except subprocess.TimeoutExpired as error:
             duration = time.monotonic() - start_time
+
+            stdout = error.stdout or ""
+            stderr = error.stderr or ""
+
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode("utf-8", errors="replace")
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", errors="replace")
 
             return {
                 "status": "timeout",
@@ -108,9 +195,11 @@ def run_candidate_tests(
                 "duration_seconds": round(duration, 4),
                 "timed_out": True,
                 "test_artifact_sha256": test_artifact_sha256,
-                "output": (
-                    error.stdout or b""
-                ).decode("utf-8", errors="replace")
-                if isinstance(error.stdout, bytes)
-                else error.stdout or "",
+                "test_count": 0,
+                "passed_count": 0,
+                "failed_count": 0,
+                "error_count": 0,
+                "skipped_count": 0,
+                "test_cases": [],
+                "output": stdout + stderr,
             }

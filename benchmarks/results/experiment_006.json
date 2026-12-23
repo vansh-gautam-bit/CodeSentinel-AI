@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_006",
-    "timestamp_utc": "2026-12-23T06:11:30.471606+00:00",
+    "timestamp_utc": "2026-12-23T14:12:57.565220+00:00",
     "metadata": {
         "experiment_id": "experiment_006",
-        "timestamp_utc": "2026-12-23T06:11:30.471606+00:00"
+        "timestamp_utc": "2026-12-23T14:12:57.565220+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-006",
@@ -206,37 +206,126 @@
     },
     "bug_detection": {
         "status": "bug_detected",
-        "detected_count": 1,
-        "evaluated_count": 1,
+        "evaluation_status": "bug_detected",
+        "bug_detected": true,
+        "detection_source": "original_tests",
         "original_artifact_bug_detected": true,
         "generated_candidate_bug_detected": false,
-        "detection_source": "original_tests",
-        "results": [
-            {
-                "test_id": "original_artifact",
-                "test_artifact_sha256": "2605f8d785884ee09e02bac94529104004053eaa773b4436aa72f6333294318f",
+        "combined_artifact_bug_detected": false,
+        "detected_count": 1,
+        "unique_defects_detected": 1,
+        "evaluated_count": 1,
+        "inconclusive_count": 0,
+        "comparisons": {
+            "existing_tests": {
+                "test_artifact_sha256": "75aa185e17fda7aa8e60f3c8b426082a32ab66a1337b721dc2bb616dbb0a1803",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.5,
+                    "duration_seconds": 0.641,
                     "timed_out": false,
-                    "test_artifact_sha256": "2605f8d785884ee09e02bac94529104004053eaa773b4436aa72f6333294318f",
-                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_half_cent_rounding ___________________________\n\n    def test_half_cent_rounding():\n>       assert calculate_tax(1.14, 0.25) == 0.29\nE       assert 0.28 == 0.29\nE        +  where 0.28 = calculate_tax(1.14, 0.25)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_half_cent_rounding - assert 0.28 == 0.29\n1 failed, 2 passed in 0.06s\n"
+                    "test_artifact_sha256": "75aa185e17fda7aa8e60f3c8b426082a32ab66a1337b721dc2bb616dbb0a1803",
+                    "test_count": 3,
+                    "passed_count": 2,
+                    "failed_count": 1,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_half_cent_rounding",
+                            "name": "test_half_cent_rounding",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "assert 0.28 == 0.29\n +  where 0.28 = calculate_tax(1.14, 0.25)\ndef test_half_cent_rounding():\n>       assert calculate_tax(1.14, 0.25) == 0.29\nE       assert 0.28 == 0.29\nE        +  where 0.28 = calculate_tax(1.14, 0.25)\n\ntest_generated.py:7: AssertionError"
+                        },
+                        {
+                            "test_id": "test_generated::test_normal_tax_calculation",
+                            "name": "test_normal_tax_calculation",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_large_price_tax_calculation",
+                            "name": "test_large_price_tax_calculation",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_half_cent_rounding ___________________________\n\n    def test_half_cent_rounding():\n>       assert calculate_tax(1.14, 0.25) == 0.29\nE       assert 0.28 == 0.29\nE        +  where 0.28 = calculate_tax(1.14, 0.25)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_half_cent_rounding - assert 0.28 == 0.29\n1 failed, 2 passed in 0.12s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.515,
+                    "duration_seconds": 0.594,
                     "timed_out": false,
-                    "test_artifact_sha256": "2605f8d785884ee09e02bac94529104004053eaa773b4436aa72f6333294318f",
-                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                    "test_artifact_sha256": "75aa185e17fda7aa8e60f3c8b426082a32ab66a1337b721dc2bb616dbb0a1803",
+                    "test_count": 3,
+                    "passed_count": 3,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_half_cent_rounding",
+                            "name": "test_half_cent_rounding",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_normal_tax_calculation",
+                            "name": "test_normal_tax_calculation",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_large_price_tax_calculation",
+                            "name": "test_large_price_tax_calculation",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "...                                                                      [100%]\n3 passed in 0.07s\n"
                 },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_half_cent_rounding",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "assert 0.28 == 0.29\n +  where 0.28 = calculate_tax(1.14, 0.25)\ndef test_half_cent_rounding():\n>       assert calculate_tax(1.14, 0.25) == 0.29\nE       assert 0.28 == 0.29\nE        +  where 0.28 = calculate_tax(1.14, 0.25)\n\ntest_generated.py:7: AssertionError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_normal_tax_calculation",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_large_price_tax_calculation",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
                 "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
-            }
-        ],
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
+            },
+            "generated_tests": null,
+            "combined_tests": null
+        },
+        "test_artifact_unchanged": true,
         "oracle_status": "pending_human_review"
     },
     "integrity": {

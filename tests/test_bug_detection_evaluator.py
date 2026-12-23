@@ -14,7 +14,7 @@ CASE_DIR = (
 )
 
 
-def test_generated_pipeline_detects_budget_boundary_bug():
+def test_generated_pipeline_evaluates_three_comparison_groups():
     requirement_path = CASE_DIR / "requirement.md"
     original_test_file = CASE_DIR / "test_same_artifact.py"
 
@@ -40,7 +40,10 @@ def test_generated_pipeline_detects_budget_boundary_bug():
         test_analysis=test_analysis,
     )
 
-    generated_code = generation["generated_tests"][0]["test_code"]
+    generated_code = "\n\n".join(
+        item["test_code"]
+        for item in generation["generated_tests"]
+    )
 
     result = evaluate_bug_detection(
         original_test_file=original_test_file,
@@ -49,10 +52,31 @@ def test_generated_pipeline_detects_budget_boundary_bug():
         fixed_implementation=fixed_file,
     )
 
-    assert result["buggy"]["status"] == "assertion_failure"
-    assert result["fixed"]["status"] == "passed"
+    comparisons = result["comparisons"]
+
+    existing = comparisons["existing_tests"]
+    generated = comparisons["generated_tests"]
+    combined = comparisons["combined_tests"]
+
+    assert existing is not None
+    assert generated is not None
+    assert combined is not None
+
+    # Existing test should expose the budget boundary defect.
+    assert existing["buggy"]["status"] == "assertion_failure"
+    assert existing["fixed"]["status"] == "passed"
+    assert existing["bug_detected"] is True
+
+    # Generated tests are evaluated independently.
+    assert generated["buggy"]["status"] == "passed"
+    assert generated["fixed"]["status"] == "passed"
+    assert generated["bug_detected"] is False
+
+    # Combined artifact must also detect the defect.
+    assert combined["bug_detected"] is True
 
     assert result["bug_detected"] is True
+    assert result["detection_source"] == "original_tests"
     assert result["evaluation_status"] == "bug_detected"
 
     assert result["oracle_status"] == "pending_human_review"

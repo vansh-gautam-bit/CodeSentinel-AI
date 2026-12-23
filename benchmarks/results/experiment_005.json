@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_005",
-    "timestamp_utc": "2026-12-23T06:11:29.091891+00:00",
+    "timestamp_utc": "2026-12-23T14:12:55.949524+00:00",
     "metadata": {
         "experiment_id": "experiment_005",
-        "timestamp_utc": "2026-12-23T06:11:29.091891+00:00"
+        "timestamp_utc": "2026-12-23T14:12:55.949524+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-005",
@@ -206,37 +206,126 @@
     },
     "bug_detection": {
         "status": "bug_detected",
-        "detected_count": 1,
-        "evaluated_count": 1,
+        "evaluation_status": "bug_detected",
+        "bug_detected": true,
+        "detection_source": "original_tests",
         "original_artifact_bug_detected": true,
         "generated_candidate_bug_detected": false,
-        "detection_source": "original_tests",
-        "results": [
-            {
-                "test_id": "original_artifact",
-                "test_artifact_sha256": "1c63f24d83d2dfd33b65aa0a3660759cb0abb54c1a2a56ffbc9a0a696ac08ee2",
+        "combined_artifact_bug_detected": false,
+        "detected_count": 1,
+        "unique_defects_detected": 1,
+        "evaluated_count": 1,
+        "inconclusive_count": 0,
+        "comparisons": {
+            "existing_tests": {
+                "test_artifact_sha256": "1eaa9ddad62a2743746b7e3951cd9dfbd9a595aba4adf54b6e80af7e39eb781f",
                 "test_artifact_unchanged": true,
                 "buggy": {
-                    "status": "execution_error",
+                    "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.625,
+                    "duration_seconds": 0.735,
                     "timed_out": false,
-                    "test_artifact_sha256": "1c63f24d83d2dfd33b65aa0a3660759cb0abb54c1a2a56ffbc9a0a696ac08ee2",
-                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________________ test_none_price_returns_zero _________________________\n\n    def test_none_price_returns_zero():\n>       assert get_discount(None, 0.10) == 0\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_generated.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nprice = None, discount_rate = 0.1\n\n    def get_discount(price, discount_rate):\n>       return price * discount_rate\n               ^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\n\ntarget.py:2: TypeError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_none_price_returns_zero - TypeError: unsupport...\n1 failed, 2 passed in 0.07s\n"
+                    "test_artifact_sha256": "1eaa9ddad62a2743746b7e3951cd9dfbd9a595aba4adf54b6e80af7e39eb781f",
+                    "test_count": 3,
+                    "passed_count": 2,
+                    "failed_count": 1,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_none_price_returns_zero",
+                            "name": "test_none_price_returns_zero",
+                            "classname": "test_generated",
+                            "status": "assertion_failure",
+                            "details": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\ndef test_none_price_returns_zero():\n>       assert get_discount(None, 0.10) == 0\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_generated.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nprice = None, discount_rate = 0.1\n\n    def get_discount(price, discount_rate):\n>       return price * discount_rate\n               ^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\n\ntarget.py:2: TypeError"
+                        },
+                        {
+                            "test_id": "test_generated::test_ten_percent_discount",
+                            "name": "test_ten_percent_discount",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_twenty_percent_discount",
+                            "name": "test_twenty_percent_discount",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________________ test_none_price_returns_zero _________________________\n\n    def test_none_price_returns_zero():\n>       assert get_discount(None, 0.10) == 0\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_generated.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nprice = None, discount_rate = 0.1\n\n    def get_discount(price, discount_rate):\n>       return price * discount_rate\n               ^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\n\ntarget.py:2: TypeError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_none_price_returns_zero - TypeError: unsupport...\n1 failed, 2 passed in 0.12s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.468,
+                    "duration_seconds": 0.531,
                     "timed_out": false,
-                    "test_artifact_sha256": "1c63f24d83d2dfd33b65aa0a3660759cb0abb54c1a2a56ffbc9a0a696ac08ee2",
-                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                    "test_artifact_sha256": "1eaa9ddad62a2743746b7e3951cd9dfbd9a595aba4adf54b6e80af7e39eb781f",
+                    "test_count": 3,
+                    "passed_count": 3,
+                    "failed_count": 0,
+                    "error_count": 0,
+                    "skipped_count": 0,
+                    "test_cases": [
+                        {
+                            "test_id": "test_generated::test_none_price_returns_zero",
+                            "name": "test_none_price_returns_zero",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_ten_percent_discount",
+                            "name": "test_ten_percent_discount",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        },
+                        {
+                            "test_id": "test_generated::test_twenty_percent_discount",
+                            "name": "test_twenty_percent_discount",
+                            "classname": "test_generated",
+                            "status": "passed",
+                            "details": ""
+                        }
+                    ],
+                    "output": "...                                                                      [100%]\n3 passed in 0.07s\n"
                 },
+                "paired_test_results": [
+                    {
+                        "test_id": "test_generated::test_none_price_returns_zero",
+                        "buggy_status": "assertion_failure",
+                        "fixed_status": "passed",
+                        "defect_signal": true,
+                        "buggy_details": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\ndef test_none_price_returns_zero():\n>       assert get_discount(None, 0.10) == 0\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_generated.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nprice = None, discount_rate = 0.1\n\n    def get_discount(price, discount_rate):\n>       return price * discount_rate\n               ^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\n\ntarget.py:2: TypeError",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_ten_percent_discount",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    },
+                    {
+                        "test_id": "test_generated::test_twenty_percent_discount",
+                        "buggy_status": "passed",
+                        "fixed_status": "passed",
+                        "defect_signal": false,
+                        "buggy_details": "",
+                        "fixed_details": ""
+                    }
+                ],
                 "bug_detected": true,
-                "oracle_status": "pending_human_review",
-                "evaluation_status": "bug_detected"
-            }
-        ],
+                "evaluation_status": "bug_detected",
+                "oracle_status": "pending_human_review"
+            },
+            "generated_tests": null,
+            "combined_tests": null
+        },
+        "test_artifact_unchanged": true,
         "oracle_status": "pending_human_review"
     },
     "integrity": {
