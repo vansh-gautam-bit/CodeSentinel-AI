@@ -1,13 +1,12 @@
+
 def detect_coverage_gaps(
     function_name: str,
     candidate_cases: list,
     test_analysis: dict,
 ) -> dict:
     """
-    Compare requirement-provided candidate cases with
-    structured assertions extracted from existing tests.
-
-    Does not invent expected behavior or execute code.
+    Compare requirement scenarios with structured test assertions.
+    Supports ordinary comparisons and expected exceptions.
     """
 
     tested_cases = []
@@ -20,9 +19,10 @@ def detect_coverage_gaps(
             arguments = assertion.get("arguments", [])
             expected = assertion.get("expected", {})
 
-            # Only compare fully extracted literal values.
-            if any(arg.get("value_type") != "literal"
-                   for arg in arguments):
+            if any(
+                arg.get("value_type") != "literal"
+                for arg in arguments
+            ):
                 continue
 
             if expected.get("value_type") != "literal":
@@ -34,6 +34,7 @@ def detect_coverage_gaps(
                 ],
                 "operator": assertion.get("operator"),
                 "expected": expected.get("value"),
+                "expected_exception": None,
                 "test_name": test.get("name"),
             })
 
@@ -41,7 +42,9 @@ def detect_coverage_gaps(
         (
             tuple(case["arguments"]),
             case["operator"],
-            case["expected"],
+            case["expected_exception"]
+            if case["operator"] == "raises"
+            else case["expected"],
         )
         for case in tested_cases
     }
@@ -50,10 +53,18 @@ def detect_coverage_gaps(
     gaps = []
 
     for candidate in candidate_cases:
+        operator = candidate.get("operator")
+
+        expected_value = (
+            candidate.get("expected_exception")
+            if operator == "raises"
+            else candidate.get("expected")
+        )
+
         key = (
             tuple(candidate["arguments"]),
-            candidate["operator"],
-            candidate["expected"],
+            operator,
+            expected_value,
         )
 
         if key in tested_keys:

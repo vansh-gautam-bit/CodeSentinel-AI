@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_003",
-    "timestamp_utc": "2026-12-22T18:18:48.832617+00:00",
+    "timestamp_utc": "2026-12-23T06:11:25.912396+00:00",
     "metadata": {
         "experiment_id": "experiment_003",
-        "timestamp_utc": "2026-12-22T18:18:48.832617+00:00"
+        "timestamp_utc": "2026-12-23T06:11:25.912396+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-003",
@@ -120,7 +120,9 @@
                                     ],
                                     "operator": "is",
                                     "expected": false,
-                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\003_age_eligibility\\requirement.md"
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 17 | 18 | False |"
                                 },
                                 {
                                     "arguments": [
@@ -129,7 +131,9 @@
                                     ],
                                     "operator": "is",
                                     "expected": true,
-                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\003_age_eligibility\\requirement.md"
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 18 | 18 | True |"
                                 }
                             ],
                             "candidate_gaps": [
@@ -140,7 +144,9 @@
                                     ],
                                     "operator": "is",
                                     "expected": true,
-                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\003_age_eligibility\\requirement.md"
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 20 | 18 | True |"
                                 }
                             ],
                             "status": "candidate_gaps_found"
@@ -152,7 +158,7 @@
                 {
                     "function": "is_eligible",
                     "generated_count": 1,
-                    "test_code": "def test_generated_candidate_cases():\n    assert is_eligible(20, 18) is True\n",
+                    "test_code": "def test_generated_candidate_1():\n    assert is_eligible(20, 18) is True\n",
                     "status": "tests_generated"
                 }
             ],
@@ -165,17 +171,17 @@
         "passed": 1,
         "failed": 0,
         "timed_out": 0,
-        "total_duration_seconds": 0.437,
-        "average_duration_seconds": 0.437,
+        "total_duration_seconds": 0.516,
+        "average_duration_seconds": 0.516,
         "results": [
             {
                 "test_id": "candidate_001",
                 "function": "is_eligible",
                 "status": "passed",
-                "duration_seconds": 0.437,
+                "duration_seconds": 0.516,
                 "timed_out": false,
                 "exit_code": 0,
-                "test_artifact_sha256": "a69702d07a0289d9e1e5239ff4bfc208843f42eb136792cf6f2ced1f94f74444",
+                "test_artifact_sha256": "7f9169feebdc1acb919ef21a84744abec2473dc15b4dd32cc5613ebc29428263",
                 "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
             }
         ],
@@ -185,6 +191,9 @@
         "status": "bug_detected",
         "detected_count": 2,
         "evaluated_count": 2,
+        "original_artifact_bug_detected": true,
+        "generated_candidate_bug_detected": true,
+        "detection_source": "original_tests",
         "results": [
             {
                 "test_id": "original_artifact",
@@ -193,15 +202,15 @@
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.532,
+                    "duration_seconds": 0.547,
                     "timed_out": false,
                     "test_artifact_sha256": "9180198b3f2c35421d1f7addad6ba85c64f4d66bd0923400db405393613eb156",
-                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 1 passed in 0.05s\n"
+                    "output": "F.                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 1 passed in 0.06s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.484,
+                    "duration_seconds": 0.5,
                     "timed_out": false,
                     "test_artifact_sha256": "9180198b3f2c35421d1f7addad6ba85c64f4d66bd0923400db405393613eb156",
                     "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
@@ -212,22 +221,22 @@
             },
             {
                 "test_id": "candidate_001",
-                "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
+                "test_artifact_sha256": "e15cd8eedbcac33c45821110e62230b0e9775b47eea6d0362d34c2141a0f9025",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.656,
+                    "duration_seconds": 1.125,
                     "timed_out": false,
-                    "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
-                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 2 passed in 0.05s\n"
+                    "test_artifact_sha256": "e15cd8eedbcac33c45821110e62230b0e9775b47eea6d0362d34c2141a0f9025",
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_below_minimum_age ____________________________\n\n    def test_below_minimum_age():\n>       assert is_eligible(17, 18) is False\nE       assert True is False\nE        +  where True = is_eligible(17, 18)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_below_minimum_age - assert True is False\n1 failed, 2 passed in 0.13s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.531,
+                    "duration_seconds": 1.234,
                     "timed_out": false,
-                    "test_artifact_sha256": "b03c172086bcf4173661ea813698a9a08595ac09eea935c63ec20c6db1661814",
+                    "test_artifact_sha256": "e15cd8eedbcac33c45821110e62230b0e9775b47eea6d0362d34c2141a0f9025",
                     "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
                 },
                 "bug_detected": true,

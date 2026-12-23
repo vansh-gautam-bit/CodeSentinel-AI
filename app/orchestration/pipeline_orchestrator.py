@@ -72,7 +72,7 @@ def run_repository_pipeline(
     )
 
     if benchmark_files_exist:
-        # Evaluate the original benchmark artifact independently.
+        # Evaluate the original test artifact independently.
         original_evaluation = evaluate_bug_detection(
             original_test_file=original_test_file,
             generated_test_code="",
@@ -85,7 +85,7 @@ def run_repository_pipeline(
             **original_evaluation,
         })
 
-        # Evaluate each generated candidate separately.
+        # Evaluate each generated candidate together with the original tests.
         for index, generated in enumerate(
             pipeline_result["generation"]["generated_tests"],
             start=1,
@@ -102,6 +102,29 @@ def run_repository_pipeline(
                 **evaluation,
             })
 
+        original_detected = original_evaluation["bug_detected"]
+
+        generated_candidate_results = [
+            result
+            for result in bug_detection_results
+            if result["test_id"].startswith("candidate_")
+        ]
+
+        combined_candidate_detected = any(
+            result["bug_detected"]
+            for result in generated_candidate_results
+        )
+
+        # Attribute detection conservatively:
+        # generated tests receive credit only when the original artifact
+        # did not detect the bug but a combined candidate artifact did.
+        if original_detected:
+            detection_source = "original_tests"
+        elif combined_candidate_detected:
+            detection_source = "generated_tests"
+        else:
+            detection_source = "not_detected"
+
         detected_count = sum(
             result["bug_detected"]
             for result in bug_detection_results
@@ -115,11 +138,16 @@ def run_repository_pipeline(
         bug_detection = {
             "status": (
                 "bug_detected"
-                if detected_count
+                if detection_source != "not_detected"
                 else "bug_not_detected"
             ),
             "detected_count": detected_count,
             "evaluated_count": len(bug_detection_results),
+            "original_artifact_bug_detected": original_detected,
+            "generated_candidate_bug_detected": (
+                combined_candidate_detected
+            ),
+            "detection_source": detection_source,
             "results": bug_detection_results,
             "oracle_status": "pending_human_review",
         }

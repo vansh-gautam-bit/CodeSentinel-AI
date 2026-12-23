@@ -127,3 +127,69 @@ has_access(is_admin, is_owner)
     result = analyze_requirement_file(requirement)
 
     assert result["scenario_count"] == 1
+
+
+def test_extracts_none_boundary_scenarios(tmp_path):
+    requirement = tmp_path / "none_requirement.md"
+
+    requirement.write_text(
+        """## Requirement ID
+REQ-005
+
+## Target Function
+get_discount(price, discount_rate)
+
+## Boundary Conditions
+
+| Price | Discount Rate | Expected |
+|---|---|---|
+| None | 0.10 | 0 |
+| 100 | 0.10 | 10 |
+| 200 | 0.20 | 40 |
+
+## Oracle Status
+pending_human_review
+""",
+        encoding="utf-8",
+    )
+
+    result = analyze_requirement_file(requirement)
+
+    scenarios = result["candidate_cases"][
+        "get_discount(price, discount_rate)"
+    ]
+
+    assert len(scenarios) == 3
+    assert scenarios[0]["arguments"] == [None, 0.1]
+    assert scenarios[0]["expected"] == 0
+    assert scenarios[1]["arguments"] == [100, 0.1]
+    assert scenarios[1]["expected"] == 10
+
+
+def test_none_is_not_treated_as_invalid_value(tmp_path):
+    requirement = tmp_path / "none_validity.md"
+
+    requirement.write_text(
+        """## Requirement ID
+REQ-005B
+
+## Target Function
+get_discount(price, discount_rate)
+
+## Boundary Conditions
+
+| Price | Discount Rate | Expected |
+|---|---|---|
+| None | 0.10 | 0 |
+| Invalid | 0.10 | 0 |
+
+""",
+        encoding="utf-8",
+    )
+
+    result = analyze_requirement_file(requirement)
+
+    assert result["scenario_count"] == 1
+    assert result["candidate_cases"][
+        "get_discount(price, discount_rate)"
+    ][0]["arguments"] == [None, 0.1]

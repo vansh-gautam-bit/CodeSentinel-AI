@@ -2,16 +2,24 @@
 import re
 from pathlib import Path
 
+_INVALID = object()
+
 
 def _parse_value(value: str):
-    """Parse numeric and boolean requirement values."""
-    normalized = value.strip().lower()
+    """Parse numeric, Boolean, None and exception values."""
+    normalized = value.strip()
 
-    if normalized == "true":
+    if normalized.lower() == "true":
         return True
 
-    if normalized == "false":
+    if normalized.lower() == "false":
         return False
+
+    if normalized.lower() in {"none", "null"}:
+        return None
+
+    if normalized in {"ValueError", "TypeError", "ZeroDivisionError"}:
+        return normalized
 
     if re.fullmatch(r"-?\d+(?:\.\d+)?", normalized):
         return (
@@ -20,16 +28,11 @@ def _parse_value(value: str):
             else int(normalized)
         )
 
-    return None
+    return _INVALID
 
 
 def analyze_requirement_file(file_path: str | Path) -> dict:
-    """
-    Extract explicit scenarios from a Markdown Boundary Conditions table.
-
-    Supports numeric and boolean arguments.
-    Does not invent scenarios or expected behavior.
-    """
+    """Extract numeric, Boolean, null and exception scenarios."""
     path = Path(file_path)
     content = path.read_text(encoding="utf-8")
 
@@ -87,17 +90,28 @@ def analyze_requirement_file(file_path: str | Path) -> dict:
         second = _parse_value(columns[1])
         expected = _parse_value(columns[2])
 
-        if first is None or second is None:
+        if first is _INVALID or second is _INVALID:
             continue
 
-        if not isinstance(expected, bool):
+        if expected is _INVALID:
             continue
+
+        if isinstance(expected, str):
+            operator = "raises"
+            expected_exception = expected
+        else:
+            operator = (
+                "is" if isinstance(expected, bool) else "=="
+            )
+            expected_exception = None
 
         scenarios.append({
             "arguments": [first, second],
-            "operator": "is",
+            "operator": operator,
             "expected": expected,
-            "source": str(path),
+            "expected_exception": expected_exception,
+            "source": path.name,
+            "source_line": line,
         })
 
     return {

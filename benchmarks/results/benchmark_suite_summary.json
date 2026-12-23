@@ -1,13 +1,16 @@
 {
     "suite_id": "codesentinel_multi_benchmark_evaluation",
-    "timestamp_utc": "2026-12-22T18:18:50.254591+00:00",
+    "timestamp_utc": "2026-12-23T06:11:33.495482+00:00",
     "metrics": {
-        "benchmarks_discovered": 4,
-        "benchmarks_evaluated": 4,
-        "bugs_detected": 4,
+        "benchmarks_discovered": 7,
+        "benchmarks_evaluated": 7,
+        "bugs_detected": 7,
         "bugs_not_detected": 0,
         "detection_rate": 1.0,
-        "integrity_verified": 4,
+        "original_test_detections": 6,
+        "incremental_generated_test_detections": 1,
+        "missed_bugs": 0,
+        "integrity_verified": 7,
         "integrity_rate": 1.0
     },
     "results": [
@@ -17,6 +20,9 @@
             "bug_detection_status": "bug_detected",
             "detected_count": 2,
             "evaluated_count": 2,
+            "original_artifact_bug_detected": true,
+            "generated_candidate_bug_detected": true,
+            "detection_source": "original_tests",
             "integrity_status": "verified",
             "execution_status": "passed",
             "report_path": "benchmarks\\results\\experiment_001.json"
@@ -27,6 +33,9 @@
             "bug_detection_status": "bug_detected",
             "detected_count": 2,
             "evaluated_count": 2,
+            "original_artifact_bug_detected": true,
+            "generated_candidate_bug_detected": true,
+            "detection_source": "original_tests",
             "integrity_status": "verified",
             "execution_status": "passed",
             "report_path": "benchmarks\\results\\experiment_002.json"
@@ -37,6 +46,9 @@
             "bug_detection_status": "bug_detected",
             "detected_count": 2,
             "evaluated_count": 2,
+            "original_artifact_bug_detected": true,
+            "generated_candidate_bug_detected": true,
+            "detection_source": "original_tests",
             "integrity_status": "verified",
             "execution_status": "passed",
             "report_path": "benchmarks\\results\\experiment_003.json"
@@ -47,14 +59,58 @@
             "bug_detection_status": "bug_detected",
             "detected_count": 1,
             "evaluated_count": 1,
+            "original_artifact_bug_detected": true,
+            "generated_candidate_bug_detected": false,
+            "detection_source": "original_tests",
             "integrity_status": "verified",
             "execution_status": "no_tests_generated",
             "report_path": "benchmarks\\results\\experiment_004.json"
+        },
+        {
+            "benchmark": "005_null_input_handling",
+            "experiment_id": "experiment_005",
+            "bug_detection_status": "bug_detected",
+            "detected_count": 1,
+            "evaluated_count": 1,
+            "original_artifact_bug_detected": true,
+            "generated_candidate_bug_detected": false,
+            "detection_source": "original_tests",
+            "integrity_status": "verified",
+            "execution_status": "no_tests_generated",
+            "report_path": "benchmarks\\results\\experiment_005.json"
+        },
+        {
+            "benchmark": "006_decimal_precision",
+            "experiment_id": "experiment_006",
+            "bug_detection_status": "bug_detected",
+            "detected_count": 1,
+            "evaluated_count": 1,
+            "original_artifact_bug_detected": true,
+            "generated_candidate_bug_detected": false,
+            "detection_source": "original_tests",
+            "integrity_status": "verified",
+            "execution_status": "no_tests_generated",
+            "report_path": "benchmarks\\results\\experiment_006.json"
+        },
+        {
+            "benchmark": "007_exception_handling",
+            "experiment_id": "experiment_007",
+            "bug_detection_status": "bug_detected",
+            "detected_count": 1,
+            "evaluated_count": 2,
+            "original_artifact_bug_detected": false,
+            "generated_candidate_bug_detected": true,
+            "detection_source": "generated_tests",
+            "integrity_status": "verified",
+            "execution_status": "passed",
+            "report_path": "benchmarks\\results\\experiment_007.json"
         }
     ],
     "limitations": [
         "Synthetic benchmark results only.",
         "Human oracle review remains pending.",
+        "Generated-test attribution is incremental: a generated candidate receives credit only when the original artifact did not detect the bug.",
+        "Candidate evaluations combine original tests with generated tests; they do not establish standalone generated-test detection.",
         "False-positive and false-negative rates require independently adjudicated labels.",
         "Results do not establish general-purpose detection accuracy."
     ]

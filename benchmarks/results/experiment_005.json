@@ -1,0 +1,246 @@
+{
+    "schema_version": "2.0",
+    "experiment_id": "experiment_005",
+    "timestamp_utc": "2026-12-23T06:11:29.091891+00:00",
+    "metadata": {
+        "experiment_id": "experiment_005",
+        "timestamp_utc": "2026-12-23T06:11:29.091891+00:00"
+    },
+    "requirement": {
+        "requirement_id": "REQ-005",
+        "target_function": "get_discount(price, discount_rate)",
+        "oracle_status": "pending_human_review",
+        "scenario_count": 3
+    },
+    "generation": {
+        "generated_test_count": 0,
+        "status": "no_candidate_gaps",
+        "details": {
+            "requirement": {
+                "requirement_id": "REQ-005",
+                "target_function": "get_discount(price, discount_rate)",
+                "oracle_status": "pending_human_review",
+                "scenario_count": 3
+            },
+            "analysis": {
+                "total_functions": 1,
+                "functions": [
+                    {
+                        "function": "get_discount",
+                        "parameters": [
+                            "price",
+                            "discount_rate"
+                        ],
+                        "docstring": null,
+                        "existing_tests": [
+                            {
+                                "test_name": "test_none_price_returns_zero",
+                                "assertions": [
+                                    "get_discount(None, 0.1) == 0"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 5,
+                                        "expression": "get_discount(None, 0.1) == 0",
+                                        "function": "get_discount",
+                                        "arguments": [
+                                            {
+                                                "value": null,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 0.1,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 0,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "get_discount",
+                                        "line": 5
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_ten_percent_discount",
+                                "assertions": [
+                                    "get_discount(100, 0.1) == 10"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 9,
+                                        "expression": "get_discount(100, 0.1) == 10",
+                                        "function": "get_discount",
+                                        "arguments": [
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 0.1,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 10,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "get_discount",
+                                        "line": 9
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_twenty_percent_discount",
+                                "assertions": [
+                                    "get_discount(200, 0.2) == 40"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 13,
+                                        "expression": "get_discount(200, 0.2) == 40",
+                                        "function": "get_discount",
+                                        "arguments": [
+                                            {
+                                                "value": 200,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 0.2,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 40,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "get_discount",
+                                        "line": 13
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            }
+                        ],
+                        "evidence_status": "existing_test_evidence",
+                        "coverage_analysis": {
+                            "function": "get_discount",
+                            "candidate_count": 3,
+                            "covered_count": 3,
+                            "gap_count": 0,
+                            "covered_cases": [
+                                {
+                                    "arguments": [
+                                        null,
+                                        0.1
+                                    ],
+                                    "operator": "==",
+                                    "expected": 0,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| None | 0.10 | 0 |"
+                                },
+                                {
+                                    "arguments": [
+                                        100,
+                                        0.1
+                                    ],
+                                    "operator": "==",
+                                    "expected": 10,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 100 | 0.10 | 10 |"
+                                },
+                                {
+                                    "arguments": [
+                                        200,
+                                        0.2
+                                    ],
+                                    "operator": "==",
+                                    "expected": 40,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 200 | 0.20 | 40 |"
+                                }
+                            ],
+                            "candidate_gaps": [],
+                            "status": "complete"
+                        }
+                    }
+                ]
+            },
+            "generated_tests": [],
+            "generated_test_count": 0,
+            "status": "no_candidate_gaps"
+        }
+    },
+    "execution": {
+        "total_runs": 0,
+        "passed": 0,
+        "failed": 0,
+        "timed_out": 0,
+        "total_duration_seconds": 0,
+        "average_duration_seconds": 0.0,
+        "results": [],
+        "status": "no_tests_generated"
+    },
+    "bug_detection": {
+        "status": "bug_detected",
+        "detected_count": 1,
+        "evaluated_count": 1,
+        "original_artifact_bug_detected": true,
+        "generated_candidate_bug_detected": false,
+        "detection_source": "original_tests",
+        "results": [
+            {
+                "test_id": "original_artifact",
+                "test_artifact_sha256": "1c63f24d83d2dfd33b65aa0a3660759cb0abb54c1a2a56ffbc9a0a696ac08ee2",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "execution_error",
+                    "exit_code": 1,
+                    "duration_seconds": 0.625,
+                    "timed_out": false,
+                    "test_artifact_sha256": "1c63f24d83d2dfd33b65aa0a3660759cb0abb54c1a2a56ffbc9a0a696ac08ee2",
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n________________________ test_none_price_returns_zero _________________________\n\n    def test_none_price_returns_zero():\n>       assert get_discount(None, 0.10) == 0\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_generated.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nprice = None, discount_rate = 0.1\n\n    def get_discount(price, discount_rate):\n>       return price * discount_rate\n               ^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'\n\ntarget.py:2: TypeError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_none_price_returns_zero - TypeError: unsupport...\n1 failed, 2 passed in 0.07s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.468,
+                    "timed_out": false,
+                    "test_artifact_sha256": "1c63f24d83d2dfd33b65aa0a3660759cb0abb54c1a2a56ffbc9a0a696ac08ee2",
+                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                },
+                "bug_detected": true,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_detected"
+            }
+        ],
+        "oracle_status": "pending_human_review"
+    },
+    "integrity": {
+        "status": "verified"
+    },
+    "overall_status": "no_tests_generated"
+}

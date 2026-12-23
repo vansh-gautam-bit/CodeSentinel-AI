@@ -1,10 +1,10 @@
 {
     "schema_version": "2.0",
     "experiment_id": "experiment_002",
-    "timestamp_utc": "2026-12-22T18:18:45.816465+00:00",
+    "timestamp_utc": "2026-12-23T06:11:21.577138+00:00",
     "metadata": {
         "experiment_id": "experiment_002",
-        "timestamp_utc": "2026-12-22T18:18:45.816465+00:00"
+        "timestamp_utc": "2026-12-23T06:11:21.577138+00:00"
     },
     "requirement": {
         "requirement_id": "REQ-002",
@@ -228,7 +228,9 @@
                                     ],
                                     "operator": "is",
                                     "expected": true,
-                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\002_budget_overflow\\requirement.md"
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 100 | 100 | True |"
                                 },
                                 {
                                     "arguments": [
@@ -237,7 +239,9 @@
                                     ],
                                     "operator": "is",
                                     "expected": false,
-                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\002_budget_overflow\\requirement.md"
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 101 | 100 | False |"
                                 }
                             ],
                             "candidate_gaps": [
@@ -248,7 +252,9 @@
                                     ],
                                     "operator": "is",
                                     "expected": false,
-                                    "source": "C:\\Users\\vansh\\CodeSentinel-AI\\benchmarks\\cases\\002_budget_overflow\\requirement.md"
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 105 | 100 | False |"
                                 }
                             ],
                             "status": "candidate_gaps_found"
@@ -260,7 +266,7 @@
                 {
                     "function": "is_within_budget",
                     "generated_count": 1,
-                    "test_code": "def test_generated_candidate_cases():\n    assert is_within_budget(105, 100) is False\n",
+                    "test_code": "def test_generated_candidate_1():\n    assert is_within_budget(105, 100) is False\n",
                     "status": "tests_generated"
                 }
             ],
@@ -273,17 +279,17 @@
         "passed": 1,
         "failed": 0,
         "timed_out": 0,
-        "total_duration_seconds": 0.453,
-        "average_duration_seconds": 0.453,
+        "total_duration_seconds": 0.469,
+        "average_duration_seconds": 0.469,
         "results": [
             {
                 "test_id": "candidate_001",
                 "function": "is_within_budget",
                 "status": "passed",
-                "duration_seconds": 0.453,
+                "duration_seconds": 0.469,
                 "timed_out": false,
                 "exit_code": 0,
-                "test_artifact_sha256": "57f5d3d9da0c971c8c983de29c65f92e501cfba8efc94c86de83f2357ce1d8f8",
+                "test_artifact_sha256": "d8a39d826451b6915cc79f0ddfb31f975ca7006d372048b80412406bc43c829c",
                 "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
             }
         ],
@@ -293,6 +299,9 @@
         "status": "bug_detected",
         "detected_count": 2,
         "evaluated_count": 2,
+        "original_artifact_bug_detected": true,
+        "generated_candidate_bug_detected": true,
+        "detection_source": "original_tests",
         "results": [
             {
                 "test_id": "original_artifact",
@@ -301,18 +310,18 @@
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.516,
+                    "duration_seconds": 0.625,
                     "timed_out": false,
                     "test_artifact_sha256": "a5abd6defafee1ddcb4bb8dc662ed13663a19ca6da78268602c166d658c07c2f",
-                    "output": ".F                                                                       [100%]\n================================== FAILURES ===================================\n______________________ test_expense_one_unit_over_budget ______________________\n\n    def test_expense_one_unit_over_budget():\n        \"\"\"An expense one unit over budget must be rejected.\"\"\"\n>       assert is_within_budget(101, 100) is False\nE       assert True is False\nE        +  where True = is_within_budget(101, 100)\n\ntest_generated.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_one_unit_over_budget - assert True is ...\n1 failed, 1 passed in 0.06s\n"
+                    "output": ".F                                                                       [100%]\n================================== FAILURES ===================================\n______________________ test_expense_one_unit_over_budget ______________________\n\n    def test_expense_one_unit_over_budget():\n        \"\"\"An expense one unit over budget must be rejected.\"\"\"\n>       assert is_within_budget(101, 100) is False\nE       assert True is False\nE        +  where True = is_within_budget(101, 100)\n\ntest_generated.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_one_unit_over_budget - assert True is ...\n1 failed, 1 passed in 0.07s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.516,
+                    "duration_seconds": 0.609,
                     "timed_out": false,
                     "test_artifact_sha256": "a5abd6defafee1ddcb4bb8dc662ed13663a19ca6da78268602c166d658c07c2f",
-                    "output": "..                                                                       [100%]\n2 passed in 0.03s\n"
+                    "output": "..                                                                       [100%]\n2 passed in 0.01s\n"
                 },
                 "bug_detected": true,
                 "oracle_status": "pending_human_review",
@@ -320,22 +329,22 @@
             },
             {
                 "test_id": "candidate_001",
-                "test_artifact_sha256": "4657317d960398a84d605522441833ef5bc69a72232afcdcc336c93e8272e754",
+                "test_artifact_sha256": "684a967263c15371cb7eedd2633b31f44e046254de87db2f63729c78b165fc17",
                 "test_artifact_unchanged": true,
                 "buggy": {
                     "status": "assertion_failure",
                     "exit_code": 1,
-                    "duration_seconds": 0.5,
+                    "duration_seconds": 0.703,
                     "timed_out": false,
-                    "test_artifact_sha256": "4657317d960398a84d605522441833ef5bc69a72232afcdcc336c93e8272e754",
+                    "test_artifact_sha256": "684a967263c15371cb7eedd2633b31f44e046254de87db2f63729c78b165fc17",
                     "output": ".F.                                                                      [100%]\n================================== FAILURES ===================================\n______________________ test_expense_one_unit_over_budget ______________________\n\n    def test_expense_one_unit_over_budget():\n        \"\"\"An expense one unit over budget must be rejected.\"\"\"\n>       assert is_within_budget(101, 100) is False\nE       assert True is False\nE        +  where True = is_within_budget(101, 100)\n\ntest_generated.py:14: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_expense_one_unit_over_budget - assert True is ...\n1 failed, 2 passed in 0.06s\n"
                 },
                 "fixed": {
                     "status": "passed",
                     "exit_code": 0,
-                    "duration_seconds": 0.64,
+                    "duration_seconds": 0.688,
                     "timed_out": false,
-                    "test_artifact_sha256": "4657317d960398a84d605522441833ef5bc69a72232afcdcc336c93e8272e754",
+                    "test_artifact_sha256": "684a967263c15371cb7eedd2633b31f44e046254de87db2f63729c78b165fc17",
                     "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
                 },
                 "bug_detected": true,

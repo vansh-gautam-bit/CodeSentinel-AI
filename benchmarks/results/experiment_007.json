@@ -1,0 +1,253 @@
+{
+    "schema_version": "2.0",
+    "experiment_id": "experiment_007",
+    "timestamp_utc": "2026-12-23T06:11:33.492486+00:00",
+    "metadata": {
+        "experiment_id": "experiment_007",
+        "timestamp_utc": "2026-12-23T06:11:33.492486+00:00"
+    },
+    "requirement": {
+        "requirement_id": "REQ-007",
+        "target_function": "safe_divide(a, b)",
+        "oracle_status": "pending_human_review",
+        "scenario_count": 3
+    },
+    "generation": {
+        "generated_test_count": 1,
+        "status": "tests_generated",
+        "details": {
+            "requirement": {
+                "requirement_id": "REQ-007",
+                "target_function": "safe_divide(a, b)",
+                "oracle_status": "pending_human_review",
+                "scenario_count": 3
+            },
+            "analysis": {
+                "total_functions": 1,
+                "functions": [
+                    {
+                        "function": "safe_divide",
+                        "parameters": [
+                            "a",
+                            "b"
+                        ],
+                        "docstring": null,
+                        "existing_tests": [
+                            {
+                                "test_name": "test_normal_division",
+                                "assertions": [
+                                    "safe_divide(10, 2) == 5"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 5,
+                                        "expression": "safe_divide(10, 2) == 5",
+                                        "function": "safe_divide",
+                                        "arguments": [
+                                            {
+                                                "value": 10,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 2,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 5,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "safe_divide",
+                                        "line": 5
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_another_normal_division",
+                                "assertions": [
+                                    "safe_divide(20, 4) == 5"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 9,
+                                        "expression": "safe_divide(20, 4) == 5",
+                                        "function": "safe_divide",
+                                        "arguments": [
+                                            {
+                                                "value": 20,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 4,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 5,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "safe_divide",
+                                        "line": 9
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            }
+                        ],
+                        "evidence_status": "existing_test_evidence",
+                        "coverage_analysis": {
+                            "function": "safe_divide",
+                            "candidate_count": 3,
+                            "covered_count": 2,
+                            "gap_count": 1,
+                            "covered_cases": [
+                                {
+                                    "arguments": [
+                                        10,
+                                        2
+                                    ],
+                                    "operator": "==",
+                                    "expected": 5,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 10 | 2 | 5 |"
+                                },
+                                {
+                                    "arguments": [
+                                        20,
+                                        4
+                                    ],
+                                    "operator": "==",
+                                    "expected": 5,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 20 | 4 | 5 |"
+                                }
+                            ],
+                            "candidate_gaps": [
+                                {
+                                    "arguments": [
+                                        10,
+                                        0
+                                    ],
+                                    "operator": "raises",
+                                    "expected": "ValueError",
+                                    "expected_exception": "ValueError",
+                                    "source": "requirement.md",
+                                    "source_line": "| 10 | 0 | ValueError |"
+                                }
+                            ],
+                            "status": "candidate_gaps_found"
+                        }
+                    }
+                ]
+            },
+            "generated_tests": [
+                {
+                    "function": "safe_divide",
+                    "generated_count": 1,
+                    "test_code": "import pytest\n\ndef test_generated_candidate_1():\n    with pytest.raises(ValueError):\n        safe_divide(10, 0)\n",
+                    "status": "tests_generated"
+                }
+            ],
+            "generated_test_count": 1,
+            "status": "tests_generated"
+        }
+    },
+    "execution": {
+        "total_runs": 1,
+        "passed": 1,
+        "failed": 0,
+        "timed_out": 0,
+        "total_duration_seconds": 0.531,
+        "average_duration_seconds": 0.531,
+        "results": [
+            {
+                "test_id": "candidate_001",
+                "function": "safe_divide",
+                "status": "passed",
+                "duration_seconds": 0.531,
+                "timed_out": false,
+                "exit_code": 0,
+                "test_artifact_sha256": "fc02fe8a90c69742a8d3b1248243a60160fd3ae48c892cb76fe98a8abef662f8",
+                "output": ".                                                                        [100%]\n1 passed in 0.01s\n"
+            }
+        ],
+        "status": "passed"
+    },
+    "bug_detection": {
+        "status": "bug_detected",
+        "detected_count": 1,
+        "evaluated_count": 2,
+        "original_artifact_bug_detected": false,
+        "generated_candidate_bug_detected": true,
+        "detection_source": "generated_tests",
+        "results": [
+            {
+                "test_id": "original_artifact",
+                "test_artifact_sha256": "8a2d1d485f10ba36a301d4f0b4da9ce1c4d4ada3a53f0c316d783efd1553a232",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.672,
+                    "timed_out": false,
+                    "test_artifact_sha256": "8a2d1d485f10ba36a301d4f0b4da9ce1c4d4ada3a53f0c316d783efd1553a232",
+                    "output": "..                                                                       [100%]\n2 passed in 0.01s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.484,
+                    "timed_out": false,
+                    "test_artifact_sha256": "8a2d1d485f10ba36a301d4f0b4da9ce1c4d4ada3a53f0c316d783efd1553a232",
+                    "output": "..                                                                       [100%]\n2 passed in 0.02s\n"
+                },
+                "bug_detected": false,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_not_detected"
+            },
+            {
+                "test_id": "candidate_001",
+                "test_artifact_sha256": "3b1caff1e08c2505e8e112bd6d81358ac7dfb2f4e695d49792fa7f767b49925d",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "execution_error",
+                    "exit_code": 1,
+                    "duration_seconds": 0.531,
+                    "timed_out": false,
+                    "test_artifact_sha256": "3b1caff1e08c2505e8e112bd6d81358ac7dfb2f4e695d49792fa7f767b49925d",
+                    "output": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________ test_generated_candidate_1 __________________________\n\n    def test_generated_candidate_1():\n        with pytest.raises(ValueError):\n>           safe_divide(10, 0)\n\ntest_generated.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\na = 10, b = 0\n\n    def safe_divide(a, b):\n>       return a / b\n               ^^^^^\nE       ZeroDivisionError: division by zero\n\ntarget.py:2: ZeroDivisionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_generated_candidate_1 - ZeroDivisionError: div...\n1 failed, 2 passed in 0.06s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.469,
+                    "timed_out": false,
+                    "test_artifact_sha256": "3b1caff1e08c2505e8e112bd6d81358ac7dfb2f4e695d49792fa7f767b49925d",
+                    "output": "...                                                                      [100%]\n3 passed in 0.01s\n"
+                },
+                "bug_detected": true,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_detected"
+            }
+        ],
+        "oracle_status": "pending_human_review"
+    },
+    "integrity": {
+        "status": "verified"
+    },
+    "overall_status": "completed"
+}

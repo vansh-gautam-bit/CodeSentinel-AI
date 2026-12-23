@@ -1,0 +1,246 @@
+{
+    "schema_version": "2.0",
+    "experiment_id": "experiment_006",
+    "timestamp_utc": "2026-12-23T06:11:30.471606+00:00",
+    "metadata": {
+        "experiment_id": "experiment_006",
+        "timestamp_utc": "2026-12-23T06:11:30.471606+00:00"
+    },
+    "requirement": {
+        "requirement_id": "REQ-006",
+        "target_function": "calculate_tax(price, tax_rate)",
+        "oracle_status": "pending_human_review",
+        "scenario_count": 3
+    },
+    "generation": {
+        "generated_test_count": 0,
+        "status": "no_candidate_gaps",
+        "details": {
+            "requirement": {
+                "requirement_id": "REQ-006",
+                "target_function": "calculate_tax(price, tax_rate)",
+                "oracle_status": "pending_human_review",
+                "scenario_count": 3
+            },
+            "analysis": {
+                "total_functions": 1,
+                "functions": [
+                    {
+                        "function": "calculate_tax",
+                        "parameters": [
+                            "price",
+                            "tax_rate"
+                        ],
+                        "docstring": null,
+                        "existing_tests": [
+                            {
+                                "test_name": "test_half_cent_rounding",
+                                "assertions": [
+                                    "calculate_tax(1.14, 0.25) == 0.29"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 5,
+                                        "expression": "calculate_tax(1.14, 0.25) == 0.29",
+                                        "function": "calculate_tax",
+                                        "arguments": [
+                                            {
+                                                "value": 1.14,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 0.25,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 0.29,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "calculate_tax",
+                                        "line": 5
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_normal_tax_calculation",
+                                "assertions": [
+                                    "calculate_tax(100, 0.1) == 10.0"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 9,
+                                        "expression": "calculate_tax(100, 0.1) == 10.0",
+                                        "function": "calculate_tax",
+                                        "arguments": [
+                                            {
+                                                "value": 100,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 0.1,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 10.0,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "calculate_tax",
+                                        "line": 9
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            },
+                            {
+                                "test_name": "test_large_price_tax_calculation",
+                                "assertions": [
+                                    "calculate_tax(149.99, 0.1) == 15.0"
+                                ],
+                                "structured_assertions": [
+                                    {
+                                        "line": 13,
+                                        "expression": "calculate_tax(149.99, 0.1) == 15.0",
+                                        "function": "calculate_tax",
+                                        "arguments": [
+                                            {
+                                                "value": 149.99,
+                                                "value_type": "literal"
+                                            },
+                                            {
+                                                "value": 0.1,
+                                                "value_type": "literal"
+                                            }
+                                        ],
+                                        "operator": "==",
+                                        "expected": {
+                                            "value": 15.0,
+                                            "value_type": "literal"
+                                        },
+                                        "assertion_kind": "comparison"
+                                    }
+                                ],
+                                "matched_calls": [
+                                    {
+                                        "name": "calculate_tax",
+                                        "line": 13
+                                    }
+                                ],
+                                "evidence_scope": "same_test_function"
+                            }
+                        ],
+                        "evidence_status": "existing_test_evidence",
+                        "coverage_analysis": {
+                            "function": "calculate_tax",
+                            "candidate_count": 3,
+                            "covered_count": 3,
+                            "gap_count": 0,
+                            "covered_cases": [
+                                {
+                                    "arguments": [
+                                        1.14,
+                                        0.25
+                                    ],
+                                    "operator": "==",
+                                    "expected": 0.29,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 1.14 | 0.25 | 0.29 |"
+                                },
+                                {
+                                    "arguments": [
+                                        100,
+                                        0.1
+                                    ],
+                                    "operator": "==",
+                                    "expected": 10.0,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 100 | 0.10 | 10.00 |"
+                                },
+                                {
+                                    "arguments": [
+                                        149.99,
+                                        0.1
+                                    ],
+                                    "operator": "==",
+                                    "expected": 15.0,
+                                    "expected_exception": null,
+                                    "source": "requirement.md",
+                                    "source_line": "| 149.99 | 0.10 | 15.00 |"
+                                }
+                            ],
+                            "candidate_gaps": [],
+                            "status": "complete"
+                        }
+                    }
+                ]
+            },
+            "generated_tests": [],
+            "generated_test_count": 0,
+            "status": "no_candidate_gaps"
+        }
+    },
+    "execution": {
+        "total_runs": 0,
+        "passed": 0,
+        "failed": 0,
+        "timed_out": 0,
+        "total_duration_seconds": 0,
+        "average_duration_seconds": 0.0,
+        "results": [],
+        "status": "no_tests_generated"
+    },
+    "bug_detection": {
+        "status": "bug_detected",
+        "detected_count": 1,
+        "evaluated_count": 1,
+        "original_artifact_bug_detected": true,
+        "generated_candidate_bug_detected": false,
+        "detection_source": "original_tests",
+        "results": [
+            {
+                "test_id": "original_artifact",
+                "test_artifact_sha256": "2605f8d785884ee09e02bac94529104004053eaa773b4436aa72f6333294318f",
+                "test_artifact_unchanged": true,
+                "buggy": {
+                    "status": "assertion_failure",
+                    "exit_code": 1,
+                    "duration_seconds": 0.5,
+                    "timed_out": false,
+                    "test_artifact_sha256": "2605f8d785884ee09e02bac94529104004053eaa773b4436aa72f6333294318f",
+                    "output": "F..                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_half_cent_rounding ___________________________\n\n    def test_half_cent_rounding():\n>       assert calculate_tax(1.14, 0.25) == 0.29\nE       assert 0.28 == 0.29\nE        +  where 0.28 = calculate_tax(1.14, 0.25)\n\ntest_generated.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_generated.py::test_half_cent_rounding - assert 0.28 == 0.29\n1 failed, 2 passed in 0.06s\n"
+                },
+                "fixed": {
+                    "status": "passed",
+                    "exit_code": 0,
+                    "duration_seconds": 0.515,
+                    "timed_out": false,
+                    "test_artifact_sha256": "2605f8d785884ee09e02bac94529104004053eaa773b4436aa72f6333294318f",
+                    "output": "...                                                                      [100%]\n3 passed in 0.02s\n"
+                },
+                "bug_detected": true,
+                "oracle_status": "pending_human_review",
+                "evaluation_status": "bug_detected"
+            }
+        ],
+        "oracle_status": "pending_human_review"
+    },
+    "integrity": {
+        "status": "verified"
+    },
+    "overall_status": "no_tests_generated"
+}
